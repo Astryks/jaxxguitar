@@ -6,6 +6,10 @@ Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (Git
 
 ---
 
+## 2026-12-10: Approved and released 🎉
+
+Jaxx Guitar 1.0 (build 42, with the three tips) passed App Review after the 4.3 changes (pink theme, Jam room, guitar tools) and was released on the App Store in 175 countries on 10 Dec 2026 (status Ready for Sale).
+
 ## 2026-11-16: Rejected under 4.3(a) "spam" (too similar to Hayden Keys); made distinct, build 42 ready
 
 - **Apple's reason (13 Nov):** 4.3(a), shares a similar binary/metadata/concept with other apps (Hayden Keys), with a warning that repeat submissions can lead to account action.
