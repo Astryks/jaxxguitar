@@ -95,6 +95,9 @@ table.chords{border-collapse:collapse;margin:12px 0;width:100%}table.chords th,t
 ul.list{columns:2;padding-left:18px}footer{font-size:14px;color:#6b5d52;margin-top:40px;border-top:1px solid #e3d6c8;padding-top:12px}
 nav.crumbs{font-size:14px}@media(max-width:560px){ul.list{columns:1}}`;
 
+// Same policy as the static pages (index.html, privacy.html, ...). Keep in sync.
+const CSP_POLICY = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: capacitor: https://*.mzstatic.com; media-src 'self' data: blob: capacitor:; font-src 'self' data:; connect-src 'self' data: blob: capacitor: https://itunes.apple.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+
 function page({ rel, title, desc, h1, body, jsonld = [] }) {
   const url = `${C.site}/${rel}`;
   const up = rel.includes("/") ? "../" : "";
@@ -106,6 +109,8 @@ function page({ rel, title, desc, h1, body, jsonld = [] }) {
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="${CSP_POLICY}" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />
@@ -296,7 +301,9 @@ ${C.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("\n")}
 const LANDING_CSS = `<style>.seo-landing{max-width:760px;margin:24px auto;padding:0 20px;font-size:16px;line-height:1.6}.seo-landing h2{margin-top:1.4em}
 .seo-landing h3{margin:1em 0 .2em;font-size:1.05em}.seo-cta{display:inline-block;padding:10px 18px;border-radius:12px;background:${C.accent};color:#fff!important;text-decoration:none;font-weight:600}
 html.native .seo-landing{display:none}html.jg-app .seo-landing{display:none}html.jg-app.jg-faq-open:not(.native) .seo-landing{display:block}html.native .jg-faq-link{display:none}</style>`;
-const NATIVE = `<script>if(location.protocol==="capacitor:"||window.Capacitor)document.documentElement.classList.add("native");</script>`;
+// Early boot script (native flag, iOS fetch shim, service worker). It is a
+// file, not inline, so the Content-Security-Policy can forbid inline scripts.
+const NATIVE = `<script src="js/boot.js"></script>`;
 let idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const put = (name, html) => {
   const re = new RegExp(`<!-- SEO:${name}:START -->[\\s\\S]*?<!-- SEO:${name}:END -->`);
@@ -317,10 +324,22 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="
 ${urls.map(([u, p, f]) => `  <url>\n    <loc>${C.site}/${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join("\n")}
 </urlset>
 `);
-const bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended"];
+// Owner's instruction (2026-12-19): no AI / scraper bots. Normal search
+// engines (Googlebot, Bingbot, Applebot, DuckDuckBot, ...) stay allowed via
+// "*"; AI training, AI answer-engine and bulk-scraper crawlers are refused.
+// robots.txt is advisory: well-behaved bots obey it, bad bots ignore it.
+const blocked = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+  "PerplexityBot", "Perplexity-User", "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "Amazonbot", "meta-externalagent",
+  "meta-externalfetcher", "FacebookBot", "cohere-ai", "cohere-training-data-crawler", "Diffbot", "ImagesiftBot", "Omgilibot", "Omgili",
+  "Timpibot", "YouBot", "AI2Bot", "Ai2Bot-Dolma", "DataForSeoBot", "img2dataset", "Scrapy"];
 const dis = ["/ios/", "/node_modules/", "/www/", "/scripts/"];
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `# ${C.name} - search engines and AI search crawlers are welcome.
-${[...bots, "*"].map((b) => `User-agent: ${b}\nAllow: /\n${dis.map((d) => `Disallow: ${d}`).join("\n")}`).join("\n\n")}
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `# ${C.name} - search engines are welcome; AI training/answer crawlers and scrapers are not.
+${blocked.map((b) => `User-agent: ${b}`).join("\n")}
+Disallow: /
+
+User-agent: *
+Allow: /
+${dis.map((d) => `Disallow: ${d}`).join("\n")}
 
 Sitemap: ${C.site}/sitemap.xml
 `);
