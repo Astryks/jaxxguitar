@@ -6,3 +6,4 @@ ios/build/
 .DS_Store
 .claude/
 ios/App/App/public/
+_site/

@@ -25,10 +25,26 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      # Publish only the public site files. Deploying "." exposed internal notes
+      # (STATUS.md, ios/*.md, scripts/) on the live domain.
+      - name: Stage public site files
+        run: |
+          set -euo pipefail
+          mkdir _site
+          for p in index.html privacy.html support.html reference.html \
+                   card1.png land.png parts.png CNAME \
+                   manifest.webmanifest sw.js robots.txt sitemap.xml llms.txt \
+                   assets css js learn songs; do
+            [ -e "$p" ] && cp -R "$p" _site/
+          done
+          # No docs, notes or source maps on the public site.
+          find _site -type f \( -name '*.md' -o -name '*.map' \) -delete
+          touch _site/.nojekyll
+          echo "Publishing:"; find _site -maxdepth 1 | sort
       - name: Upload site as Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
