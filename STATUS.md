@@ -1,10 +1,27 @@
 # Jaxx Guitar - status
 
-_Last updated 2026-10-19._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
+_Last updated 2026-12-19._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
 
 Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (GitHub Pages) · iOS bundle: `com.jaxxguitar.app`
 
 ---
+
+## 2026-12-19 (AEST): Security pass
+
+**Done**
+- **Internal notes were public on the live site.** The old deploy published the whole repo, so `STATUS.md`, `ios/*.md`, `scripts/` etc. could be opened on jaxxguitar.com. The deploy now publishes only the site files (allowlist: html pages, `assets/ css/ js/ learn/ songs/`, manifest, `sw.js`, robots, sitemap, llms.txt; `*.md` and source maps are deleted from the published copy). The `Deploy static site to GitHub Pages` workflow builds this allowlisted copy in `_site/` (PR #7, merged).
+- **No AI / scraper bots.** `robots.txt` now refuses AI training, AI answer-engine and scraper crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, Claude-SearchBot, Claude-User, anthropic-ai, PerplexityBot, Perplexity-User, CCBot, Google-Extended, Applebot-Extended, Bytespider, Amazonbot, meta-externalagent, FacebookBot, cohere-ai, Diffbot, ImagesiftBot, Omgilibot, Timpibot, YouBot and others). Normal search engines (Google, Bing, Apple/Siri, DuckDuckGo...) are still allowed, so SEO is unchanged. **This reverses the earlier "AI crawlers welcome" choice**, per the owner's instruction. `scripts/build-seo.mjs` writes the same rules, so re-running it keeps them.
+- **Content-Security-Policy on every page** (index, privacy, support, all learn/ and songs/ pages, and in the generator): scripts only from this site, no inline scripts, network only to this site + the iTunes Search API, images also from Apple's artwork CDN, video frames only from youtube-nocookie.com, no plugins, `base-uri`/`form-action` locked. Also `Referrer-Policy: strict-origin-when-cross-origin`. The inline scripts moved to `js/boot.js` (native flag, iOS fetch shim, service-worker registration, rotate-tip dismiss); `sw.js` precaches them and its cache version was bumped.
+- **Tested:** staged the site exactly like the deploy, checked every local file referenced from html/js/css/sw.js/manifest exists in the published copy (0 missing), served it locally and loaded it in headless Chrome: no CSP violations, no JS errors, iTunes search, album art and the YouTube embed still load, a request to any other site is blocked, the service worker registers, the rotate tip still dismisses.
+- **GitHub:** Dependabot alerts and Dependabot security updates turned on. Secret scan of the whole git history: no API keys or private keys found. No photos with GPS location in the repo.
+- **Repo visibility:** stays **public** on purpose: GitHub Free cannot serve Pages from a private repo. Nothing secret is in it (checked); internal notes are no longer published on the site.
+
+**Still for the owner**
+- Merge the `security/hardening-2026-12` PR (the site keeps the old robots/CSP until then).
+- Before the next iOS build: `index.html` (bundled into the app) now has the CSP and loads `js/boot.js`. Smoke-test the app once on a device/simulator (tuner mic, song upload/transcribe, video taps, tip jar) before submitting.
+- `robots.txt` is a request, not a lock: polite bots obey it, bad bots ignore it, and GitHub Pages cannot block anyone server-side. For real enforcement put the domain behind Cloudflare (free plan): turn on "Block AI bots" and Bot Fight Mode.
+- `llms.txt` is still published (it is a summary written for AI tools). Delete it from the site and from `scripts/build-seo.mjs` if you want no AI-facing content at all.
+- GitHub Pages settings: keep **Enforce HTTPS** on. Turn on 2FA (passkey) on the GitHub account if not already.
 
 ## 2026-12-10: Approved and released 🎉
 
