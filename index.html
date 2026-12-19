@@ -3,6 +3,8 @@
 <head>
   <meta name="google-site-verification" content="7VuyDkJVKrTrptSraY4WGasO_SIAwWOOlxIF_GNDfeM" />
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: capacitor: https://*.mzstatic.com; media-src 'self' data: blob: capacitor:; font-src 'self' data:; connect-src 'self' data: blob: capacitor: https://itunes.apple.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Jaxx Guitar - Free Guitar Lessons for Beginners | Chords, Songs &amp; Tuner</title>
 <meta name="description" content="Learn guitar free: 65+ beginner lessons, 270 songs with chords and capo, a mic tuner, falling notes on a fretboard and left-handed mode. No ads, no account." />
@@ -152,7 +154,7 @@
   ]
 }
 </script>
-<script>if(location.protocol==="capacitor:"||window.Capacitor)document.documentElement.classList.add("native");</script>
+<script src="js/boot.js"></script>
 <style>.seo-landing{max-width:760px;margin:24px auto;padding:0 20px;font-size:16px;line-height:1.6}.seo-landing h2{margin-top:1.4em}
 .seo-landing h3{margin:1em 0 .2em;font-size:1.05em}.seo-cta{display:inline-block;padding:10px 18px;border-radius:12px;background:#b0305f;color:#fff!important;text-decoration:none;font-weight:600}
 html.native .seo-landing{display:none}html.jg-app .seo-landing{display:none}html.jg-app.jg-faq-open:not(.native) .seo-landing{display:block}html.native .jg-faq-link{display:none}</style>
@@ -168,26 +170,6 @@ html.native .seo-landing{display:none}html.jg-app .seo-landing{display:none}html
 <link rel="stylesheet" href="css/puppy.css" />
 <link rel="stylesheet" href="css/scenes.css" />
 <link rel="stylesheet" href="css/fun-fx.css" />
-  <script>
-    // Inside the iOS app, files are served by the app itself (capacitor://),
-    // and fetch() can report status 0 instead of 200 for them even though the
-    // file arrived. Libraries that insist on 200 (the piano samples, the
-    // transcription model) then silently skip the file. Treat a status-0
-    // response that has content as a normal 200.
-    (function () {
-      if (location.protocol !== "capacitor:" || !window.fetch) return;
-      var nativeFetch = window.fetch.bind(window);
-      window.fetch = function () {
-        return nativeFetch.apply(null, arguments).then(function (r) {
-          if (r.status !== 0) return r;
-          return r.blob().then(function (b) {
-            if (!b.size) return r;
-            return new Response(b, { status: 200, statusText: "OK", headers: { "Content-Type": b.type || "application/octet-stream" } });
-          });
-        });
-      };
-    })();
-  </script>
 </head>
 <body>
   <header class="jg-header">
@@ -252,14 +234,9 @@ html.native .seo-landing{display:none}html.jg-app .seo-landing{display:none}html
 </section>
 <!-- SEO:LANDING:END -->
 
-  <button type="button" class="jg-rotate-tip" onclick="this.remove()" aria-label="Dismiss tip">📱 Tip: turn your phone sideways for a bigger fretboard. <span aria-hidden="true">✕</span></button>
+  <button type="button" class="jg-rotate-tip" aria-label="Dismiss tip">📱 Tip: turn your phone sideways for a bigger fretboard. <span aria-hidden="true">✕</span></button>
 
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/fun-fx.js"></script>
-  <script>
-    if ("serviceWorker" in navigator && !window.Capacitor) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-    }
-  </script>
 </body>
 </html>

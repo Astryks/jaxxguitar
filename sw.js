@@ -6,10 +6,11 @@
 // bundled in these same JS files, so no separate data-fetching to
 // worry about). Bump CACHE_NAME on every
 // deploy that changes shell files so old caches are dropped on activate.
-const CACHE_NAME = "jaxx-guitar-v39";
+const CACHE_NAME = "jaxx-guitar-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./js/boot.js",
   "./privacy.html",
   "./manifest.webmanifest",
   "./css/style.css",
