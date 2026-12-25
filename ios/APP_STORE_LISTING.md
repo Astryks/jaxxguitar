@@ -161,7 +161,7 @@ translated.
 
 ## URLs
 
-- **Support URL:** https://github.com/Astryks/jaxxguitar/issues
+- **Support URL:** https://jaxxguitar.com/support.html
 - **Marketing URL:** https://jaxxguitar.com
 - **Privacy Policy URL:** https://jaxxguitar.com/privacy.html
 
