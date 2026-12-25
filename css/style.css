@@ -72,7 +72,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
 /* Fretboard */
 .jg-fretboard { width: 100%; }
-.jg-fretboard-svg { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; }
+.jg-fretboard-svg { display: block; width: 100%; height: auto; touch-action: pan-x pan-y; user-select: none; } /* no pinch here: two fingers may be playing */
 .jg-wood { fill: var(--jg-wood); }
 .jg-fret { stroke: #d9d2c4; stroke-width: 2.2; }
 .jg-nut { fill: #f1ead9; }
@@ -1056,3 +1056,9 @@ table.jg-table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
 .jg-jam-tool { margin-top: 10px; }
 .jg-jam .jg-hero-meta { display: none; }
 .jg-intro-strings { opacity: 0.38; }
+
+/* Pinch zoom is allowed. iPhones also zoom in by themselves when a text box or
+   menu smaller than 16px is tapped, so keep these at 16px on touch screens. */
+@media (pointer: coarse) {
+  input[type="search"], select { font-size: 16px !important; }
+}

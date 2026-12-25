@@ -1,10 +1,27 @@
 # Jaxx Guitar - status
 
-_Last updated 2026-12-19._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
+_Last updated 2026-12-25._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
 
 Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (GitHub Pages) · iOS bundle: `com.jaxxguitar.app`
 
 ---
+
+## 2026-12-25: Low audit findings (in review on `fix/audit-low-findings`, not live until merged)
+
+Asked: "fix it all, update STATUS.md and git with full context". These are the low findings from the 25 Dec audit; there were no serious or medium ones for this project.
+
+**Done**
+- **Privacy questions go to email**, not public GitHub issues, which was a poor route for children. The address is `support@astryks.com`, already public on `support.html`. Under-13s are asked to have a parent write.
+- **Pinch zoom works** (`index.html` no longer blocks it). It stays off on the fretboard itself, because two fingers there may be playing. Search boxes and menus are 16px on touch screens so iPhones don't zoom in when they're tapped.
+- **Service worker cache** is now `jaxx-guitar-v41`. Bump it whenever a cached file changes.
+- **Build-tool alerts:** `npm audit fix` changed only `package-lock.json` and cleared all but 2 moderate ones. `@capacitor/cli` went from 8.5.2 to 8.7.2, which itself uses newer major versions of `tar` and `xcode`. The 2 left are in `glob` and `minimatch`, which `npm audit fix` left as they were. None of these packages reach visitors.
+- `ios/APP_STORE_LISTING.md` gives the support page as the support URL.
+
+**Tested:** `npm run check`, `test:pitch`, `test:chords`, `test:every-note` and `scripts/test-tuner-pitch.mjs` pass. The home, privacy and support pages load in headless Chrome at phone size with no errors.
+
+**Not tested:** pinch zoom on a real phone, and `cap sync` with the newer Capacitor CLI. Run `npm ci && npm run cap:sync` before the next iOS build.
+
+**How it goes live:** merging to `main` runs `deploy-pages.yml`. The iOS app needs a new build.
 
 ## 2026-12-19 (AEST): Security pass
 
