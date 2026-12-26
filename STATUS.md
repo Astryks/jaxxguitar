@@ -1,10 +1,14 @@
 # Jaxx Guitar - status
 
-_Last updated 2026-12-25._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
+_Last updated 2026-12-26._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
 
 Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (GitHub Pages) · iOS bundle: `com.jaxxguitar.app`
 
 ---
+
+## 2026-12-26: Last library warnings fixed (build tool only; website and app unchanged)
+
+GitHub listed 3 medium warnings (`glob`, and `minimatch` twice). Both come only with Capacitor's command-line tool, which builds the iPhone app; neither is in the website or the app. `rimraf` 6.1.5 brings fixed versions of both (glob 15, minimatch 11), and Capacitor already allows it. Only `package-lock.json` changed. `npm audit` finds 0. No new app build is needed for this.
 
 ## 2026-12-25: Low audit findings (PR #9, `f34890f`; website live, iPhone app needs a new build)
 
