@@ -6,8 +6,8 @@ upstream project is archived.
 
 | Component | License | Use |
 |---|---|---|
-| `@spotify/basic-pitch` v1.0.1, vendored at `js/vendor/basic-pitch/` (code bundle + model weights `model/model.json`, `group1-shard1of1.bin`) | Apache-2.0, full text at `js/vendor/basic-pitch/LICENSE-basic-pitch.txt` | "Upload a song" in the Practice tab: audio → notes, on device, so the app can estimate the chords. Bundled with esbuild from the published npm tarball together with its runtime deps below. Unmodified. |
-| ↳ `@tensorflow/tfjs` (inside the bundle) | Apache-2.0 | The ML runtime basic-pitch runs on. |
+| `@spotify/basic-pitch` v1.0.1, vendored at `js/vendor/basic-pitch/` (code bundle + model weights `model/model.json`, `group1-shard1of1.bin`) | Apache-2.0, full text at `js/vendor/basic-pitch/LICENSE-basic-pitch.txt` | "Upload a song" in the Practice tab: audio → notes, on device, so the app can estimate the chords. Bundled with esbuild from the published npm tarball together with its runtime deps below. Library code unmodified; only the bundle's export list has `tf` added. |
+| ↳ `@tensorflow/tfjs` 3.21.0 (inside the bundle; since 2026-12-31 the bundle also exports it as `tf`, so the app can free its memory after each song) | Apache-2.0 | The ML runtime basic-pitch runs on. |
 | ↳ `@tonejs/midi` (inside the bundle) | MIT, full text at `js/vendor/basic-pitch/LICENSE-tonejs-midi.txt` | basic-pitch-internal MIDI utilities. |
 | Capacitor (`@capacitor/core`, `@capacitor/ios`, `@capacitor/cli`) — iOS app wrapper only | MIT | Packages the web app as the iOS app. Not used by the website. |
 

@@ -283,10 +283,8 @@ function renderPractice(panel) {
         const notes = await transcribeFile(file, (t) => { status.textContent = t; });
         const hw = notes.map((n) => ({ midi: n.pitchMidi ?? n.midi, time: n.startTimeSeconds ?? n.time, duration: n.durationSeconds ?? n.duration, velocity: n.amplitude }));
         const beat = estimateBeat(hw);
-        // Slow songs can change chord every beat; faster ones every 2 beats.
-        const win = beat ? (beat.beatSec >= 0.75 ? beat.beatSec : beat.beatSec * 2) : 1;
         const chords = [];
-        simplifyToChords(hw, { windowSec: win, offsetSec: beat ? beat.offsetSec : 0 }).forEach((n) => {
+        simplifyToChords(hw).forEach((n) => {
           if (!chords.length || chords[chords.length - 1].time !== n.time) chords.push({ chord: n.chord, time: n.time, end: n.time + n.duration });
         });
         if (!chords.length) throw new Error("No chords found. Try a clearer recording.");
