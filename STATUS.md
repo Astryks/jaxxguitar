@@ -1,10 +1,36 @@
 # Jaxx Guitar - status
 
-_Last updated 2026-12-26._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
+_Last updated 2026-12-31._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
 
 Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (GitHub Pages) · iOS bundle: `com.jaxxguitar.app`
 
 ---
+
+## 2026-12-31: Song chords audited, better upload chords, version 1.1
+
+Asked: "some chords are wrong in jaxx and hayden, audit it all", check the other agent's list, test uploads, then update the websites and the App Store.
+
+**How each song was checked:** the bar-by-bar chart was played against a 30-second store preview of the recording (nothing saved but note lists), then compared with published chord sites and the real track length. Most errors were timing: right chords, changing at the wrong rate.
+
+**Charts corrected (24)**: Sunflower, Jerusalema, Budapest, Radioactive, Say You Won't Let Go, Someday, Hallelujah, The Night We Met, When I Was Your Man, Banana Pancakes, Creep, Marigold, Sunny Day, Papaoutai, Tage wie diese, La Bamba, Through the Night, Like a Star, Je veux, Anak, Angels, Aïcha, Tennessee Whiskey, Parisienne Walkways.
+**Main chords corrected:** Ya Lili (Gm F Cm Dm), Starboy, Drown, Anak, La Bamba, Jerusalema, Sweater Weather.
+
+**So it can't drift again:** `SONG_STRUCTURES` is now worked out from the bar-by-bar chart (`structureFromChart()` in `js/songs-data.js`). Before, the two were kept by hand and about 150 songs disagreed.
+
+**Upload a song:** new `js/chord-finder.js` (same file idea in both apps) weighs the key, the bass and which chords usually follow each other. `node scripts/test-upload-chords.mjs` scores it on 24 known songs: 91.6% of the time on the right chord (81% before); it fails under 90%. On 153 real recordings it agrees with our charts 78% of the time on average, because full mixes are harder. Tried and dropped: also choosing the key from all the notes heard (no gain over the 153). It names plain major and minor chords only.
+
+**The other agent's list (`hayden-jaxx-chord-fixes-complete.md`):** right about Levitating, When I Was Your Man, Hallelujah, Like a Star and Ya Lili. Not used: its Lucid Dreams chords, which the recording didn't support.
+
+**Not checked against a recording (no preview found; charts only):** 20 songs, mostly traditional tunes and jazz standards, plus Amr Diab, Teresa Teng, SMAP and Kyu Sakamoto. Classical pieces come from scores and weren't measured.
+
+**Left alone, not proven either way:** jazz standards, Summertime, Guantanamera, Ya Rayah, Have Yourself a Merry Little Christmas, Kal Ho Naa Ho and Heart and Soul (previews are other versions or keys); Gin and Juice, One Dance, Lucid Dreams (too little harmony to measure); Fade to Black, Iron Man, Sad but True (riffs, not chords). Beanie is in F as published; the recording sounds a semitone lower.
+
+**Data files:** `js/song-detail-data.js` was corrected by hand. Don't regenerate it from the research files or these fixes are lost.
+
+**Guitar shapes:** slash chords and 9sus4, 7sus2, 6sus2 and 7alt now have real shapes (147 chords, none simplified; 19 were).
+
+**App Store:** version 1.1, build 43. @@STORE@@
+**Offline cache:** `jaxx-guitar-v42`.
 
 ## 2026-12-26: Last library warnings fixed (build tool only; website and app unchanged)
 

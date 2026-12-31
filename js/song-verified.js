@@ -4762,13 +4762,8 @@ const VERIFIED = {
   "durationSec": 233,
   "chords": [
    "Am",
-   "Dm",
-   "G",
-   "C",
    "F",
-   "Dm",
-   "E",
-   "Am"
+   "G"
   ],
   "structure": [
    {
@@ -5599,9 +5594,9 @@ const VERIFIED = {
   "beatsPerBar": 4,
   "durationSec": 341,
   "chords": [
+   "Db",
    "Bbm",
    "Gb",
-   "Db",
    "Ab"
   ],
   "structure": [
@@ -7030,8 +7025,8 @@ const VERIFIED = {
   "durationSec": 240,
   "chords": [
    "Eb",
-   "Gm",
    "Cm",
+   "Gm",
    "Bb"
   ],
   "structure": [
@@ -7146,9 +7141,7 @@ const VERIFIED = {
   "chords": [
    "Am",
    "G",
-   "F",
-   "G",
-   "Em"
+   "F"
   ],
   "structure": [
    {
@@ -25189,8 +25182,7 @@ const VERIFIED = {
   "chords": [
    "C",
    "F",
-   "G",
-   "F"
+   "G7"
   ],
   "structure": [
    {
@@ -31527,8 +31519,8 @@ const VERIFIED = {
   "chords": [
    "Gm",
    "F",
-   "Eb",
-   "D"
+   "Cm",
+   "Dm"
   ],
   "structure": [
    {
@@ -31536,9 +31528,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 8
    },
    {
@@ -31546,9 +31539,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 16
    },
    {
@@ -31556,9 +31550,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 16
    },
    {
@@ -31566,9 +31561,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 16
    },
    {
@@ -31576,9 +31572,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 8
    },
    {
@@ -31586,9 +31583,10 @@ const VERIFIED = {
     "chords": [
      "Gm",
      "F",
-     "Eb",
-     "D"
+     "Cm",
+     "Dm"
     ],
+    "per": 0.5,
     "bars": 16
    }
   ]
@@ -36505,7 +36503,6 @@ const VERIFIED = {
   "chords": [
    "A",
    "C#m",
-   "E",
    "G#m"
   ],
   "structure": [

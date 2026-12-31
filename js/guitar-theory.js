@@ -36,6 +36,12 @@ const OPEN_SHAPES = {
   G: { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
   D: { frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
   Em: { frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0] },
+  G7alt: { frets: [3, -1, 3, 4, 4, -1], fingers: [1, 0, 2, 3, 4, 0] },
+  E9sus4: { frets: [0, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3] },
+  D7sus2: { frets: [-1, -1, 0, 2, 1, 0], fingers: [0, 0, 0, 2, 1, 0] },
+  A6sus2: { frets: [-1, 0, 2, 2, 0, 2], fingers: [0, 0, 1, 2, 0, 3] },
+  "Dm(maj7)": { frets: [-1, -1, 0, 2, 2, 1], fingers: [0, 0, 0, 2, 3, 1] },
+  "Cm(maj7)": { frets: [-1, 3, 5, 4, 4, 3], fingers: [0, 1, 4, 2, 3, 1], barre: 3 },
   C: { frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
   // More open chords
   Am: { frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
@@ -121,6 +127,35 @@ const OPEN_SHAPES = {
   G7sus4: { frets: [3, 3, 0, 0, 1, 1], fingers: [3, 4, 0, 0, 1, 1] },
   AmMaj7: { frets: [-1, 0, 2, 1, 1, 0], fingers: [0, 0, 3, 1, 2, 0] },
   EmMaj7: { frets: [0, 2, 1, 0, 0, 0], fingers: [0, 2, 1, 0, 0, 0] },
+  // The usual hand-picked voicings; findSlashInversion covers the rest.
+  "G/D": { frets: [-1, -1, 0, 0, 0, 3], fingers: [0, 0, 0, 0, 0, 3] },
+  "Dm/F": { frets: [-1, -1, 3, 2, 3, 1], fingers: [0, 0, 3, 2, 4, 1] },
+  "Am7/G": { frets: [3, 0, 2, 0, 1, 0], fingers: [3, 0, 2, 0, 1, 0] },
+  "Dm/A": { frets: [-1, 0, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
+  "Gm/Bb": { frets: [-1, 1, 0, 0, 3, 3], fingers: [0, 1, 0, 0, 3, 4] },
+  "Gm/A#": { frets: [-1, 1, 0, 0, 3, 3], fingers: [0, 1, 0, 0, 3, 4] },
+  "Em/B": { frets: [-1, 2, 2, 0, 0, 0], fingers: [0, 1, 2, 0, 0, 0] },
+  "Em/G": { frets: [3, 2, 2, 0, 0, 0], fingers: [3, 1, 2, 0, 0, 0] },
+  "E/G#": { frets: [4, -1, 2, 1, 0, 0], fingers: [4, 0, 2, 1, 0, 0] },
+  "E7/G#": { frets: [4, -1, 0, 1, 0, 0], fingers: [4, 0, 0, 1, 0, 0] },
+  "A7/G": { frets: [3, 0, 2, 0, 2, 0], fingers: [3, 0, 1, 0, 2, 0] },
+  "Eb/G": { frets: [-1, -1, 5, 3, 4, 3], fingers: [0, 0, 3, 1, 2, 1], barre: 3 },
+  "D#/G": { frets: [-1, -1, 5, 3, 4, 3], fingers: [0, 0, 3, 1, 2, 1], barre: 3 },
+  "Dm/C": { frets: [-1, 3, 0, 2, 3, 1], fingers: [0, 3, 0, 2, 4, 1] },
+  "Cm/Eb": { frets: [-1, -1, 1, 0, 1, 3], fingers: [0, 0, 1, 0, 2, 4] },
+  "Cm/D#": { frets: [-1, -1, 1, 0, 1, 3], fingers: [0, 0, 1, 0, 2, 4] },
+  "G/E": { frets: [0, 2, 0, 0, 0, 3], fingers: [0, 1, 0, 0, 0, 3] },
+  "G/F#": { frets: [2, -1, 0, 0, 0, 3], fingers: [1, 0, 0, 0, 0, 3] },
+  "G/F": { frets: [1, -1, 0, 0, 0, 3], fingers: [1, 0, 0, 0, 0, 3] },
+  "G7/F": { frets: [1, -1, 0, 0, 0, 1], fingers: [1, 0, 0, 0, 0, 2] },
+  "Bm/F#": { frets: [2, 2, 4, 4, 3, 2], fingers: [1, 1, 3, 4, 2, 1], barre: 2 },
+  "Bbmaj7/F": { frets: [1, 1, 3, 2, 3, 1], fingers: [1, 1, 3, 2, 4, 1], barre: 1 },
+  "A#maj7/F": { frets: [1, 1, 3, 2, 3, 1], fingers: [1, 1, 3, 2, 4, 1], barre: 1 },
+  "F/G": { frets: [3, -1, 3, 2, 1, 1], fingers: [3, 0, 4, 2, 1, 1] },
+  "G/A": { frets: [-1, 0, 0, 0, 0, 3], fingers: [0, 0, 0, 0, 0, 3] },
+  "Am7/D": { frets: [-1, -1, 0, 2, 1, 3], fingers: [0, 0, 0, 2, 1, 4] },
+  "G7/C": { frets: [-1, 3, 0, 0, 0, 1], fingers: [0, 3, 0, 0, 0, 1] },
+  "D/G": { frets: [3, -1, 0, 2, 3, 2], fingers: [3, 0, 0, 1, 4, 2] },
   "Fmaj9/A": { frets: [-1, 0, 3, 0, 1, 0], fingers: [0, 0, 3, 0, 1, 0] },
 };
 
@@ -135,7 +170,11 @@ const MOVABLE = {
     maj7: [0, null, 1, 1, 0, null],
     sus4: [0, 2, 2, 2, 0, 0],
     "7sus4": [0, 2, 0, 2, 0, 0],
+    "9sus4": [0, null, 0, 2, 0, 2], // root, b7, 4th, 5th, 9th
+    "7alt": [0, null, 0, 1, 1, null], // root, b7, 3rd, #5
     mmaj7: [0, 2, 1, 0, 0, 0],
+    "m(maj7)": [0, 2, 1, 0, 0, 0],
+    m9: [0, null, 0, 0, 0, 2],
     "7b9": [0, null, 0, 1, 0, 1], // root, b7, 3rd, 5th, b9
     add9: [0, null, 2, 1, 0, 2], // root, root, 3rd, 5th, 9th
     aug: [0, null, 2, 1, 1, null], // root, root, 3rd, #5
@@ -152,7 +191,11 @@ const MOVABLE = {
     sus2: [null, 0, 2, 2, 0, 0],
     sus4: [null, 0, 2, 2, 3, 0],
     "7sus4": [null, 0, 2, 0, 3, 0],
+    "9sus4": [null, 0, 0, 0, 0, 0], // root, 4th, b7, 9th, 5th
+    "7alt": [null, 0, null, 0, 2, 1], // root, b7, 3rd, #5
     mmaj7: [null, 0, 2, 1, 1, 0],
+    "m(maj7)": [null, 0, 2, 1, 1, 0],
+    "7sus2": [null, 0, 2, 0, 0, 0], // root, 5th, b7, 2nd, 5th
     "7b9": [null, 0, -1, 0, -1, null], // root, 3rd, b7, b9
     m9: [null, 0, -2, 0, 0, null], // root, b3, b7, 9th
     add9: [null, 0, 2, 4, 2, 0], // root, 5th, 9th, 3rd, 5th
@@ -168,7 +211,7 @@ const MOVABLE = {
 };
 
 const QUALITY_KEYS = [
-  "mmaj7", "maj9", "m9", "7b9", "7#9", "7b5", "7#5", "7sus4", "m7b5", "m7", "m6", "dim7", "dim",
+  "m(maj7)", "mmaj7", "9sus4", "7sus4", "7sus2", "6sus2", "7alt", "maj9", "m9", "7b9", "7#9", "7b5", "7#5", "m7b5", "m7", "m6", "dim7", "dim",
   "maj7", "add9", "sus2", "sus4", "aug", "6/9", "6", "9", "7", "5", "m", "",
 ];
 function splitSymbol(symbol) {
@@ -228,6 +271,79 @@ function movableShape(rootPc, quality, kind) {
   return { frets, fingers, barre: minF, movable: kind };
 }
 
+
+function findSlashInversion(symbol) {
+  const want = chordPitchClasses(symbol);
+  if (!want || want.bass === null || want.bass === undefined) return null;
+  const wantSet = new Set(want.pcs);
+  wantSet.add(want.bass);
+  const thirdPc = want.third !== undefined ? (want.root + want.third) % 12 : null;
+  let best = null, bestScore = 1e9;
+  for (let s0 = 0; s0 <= 2; s0++) {
+    const f0 = (want.bass - (TUNING[s0] % 12) + 12) % 12;
+    for (const bassFret of (f0 === 0 ? [0, 12] : [f0])) {
+      if (bassFret > 12) continue;
+      const loMin = Math.max(1, bassFret === 0 ? 1 : bassFret - 3);
+      const loMax = Math.min(11, bassFret === 0 ? 4 : bassFret);
+      for (let winLo = loMin; winLo <= loMax; winLo++) {
+        const winHi = winLo + 3;
+        const opts = [];
+        for (let si = 0; si < 6; si++) {
+          if (si < s0) { opts.push([-1]); continue; }
+          if (si === s0) { opts.push([bassFret]); continue; }
+          const o = [-1];
+          if (wantSet.has(TUNING[si] % 12) && winLo <= 4) o.push(0);
+          for (let f = winLo; f <= winHi; f++) if (wantSet.has((TUNING[si] + f) % 12)) o.push(f);
+          opts.push(o);
+        }
+        const frets = [-1, -1, -1, -1, -1, -1];
+        frets[s0] = bassFret;
+        const dfs = (si) => {
+          if (si === 6) {
+            const sounded = [];
+            for (let i = 0; i < 6; i++) if (frets[i] >= 0) sounded.push(TUNING[i] + frets[i]);
+            if (sounded.length < 3) return;
+            const pcs = new Set(sounded.map((m) => m % 12));
+            if (!pcs.has(want.root)) return;
+            if (thirdPc !== null && !pcs.has(thirdPc)) return;
+            const nz = frets.filter((f) => f > 0);
+            const maxF = nz.length ? Math.max(...nz) : 0;
+            const minF = nz.length ? Math.min(...nz) : 0;
+            if (maxF - minF > 3) return;
+            const aboveMin = nz.filter((f) => f > minF).length;
+            const atMin = nz.filter((f) => f === minF).length;
+            // One finger can only bar strings that have no open string between them.
+            const barred = frets.slice(frets.indexOf(minF), frets.lastIndexOf(minF) + 1);
+            const canBarre = atMin < 2 || !barred.includes(0);
+            if (aboveMin + (canBarre ? Math.min(1, atMin) : atMin) > 4) return;
+            let gaps = 0, lastSound = s0;
+            for (let i = s0 + 1; i < 6; i++) if (frets[i] >= 0) { if (i - lastSound > 1) gaps++; lastSound = i; }
+            const missing = [...wantSet].filter((pc) => !pcs.has(pc)).length;
+            const score = maxF * 3 + missing * 12 + gaps * 8 + (sounded.length < 4 ? 5 : 0) + (maxF - minF) * 2;
+            if (score < bestScore) { bestScore = score; best = [...frets]; }
+            return;
+          }
+          for (const f of opts[si]) { frets[si] = f; dfs(si + 1); }
+        };
+        dfs(s0 + 1);
+      }
+    }
+  }
+  if (!best) return null;
+  const nz = best.filter((f) => f > 0);
+  const minF = nz.length ? Math.min(...nz) : 0;
+  const atMin = best.filter((f) => f === minF).length;
+  const barre = minF > 0 && atMin >= 2 && !best.slice(best.indexOf(minF), best.lastIndexOf(minF) + 1).includes(0);
+  // Fingers go up the neck fret by fret, then low string to high.
+  const fingers = best.map(() => 0);
+  let next = 1;
+  for (const f of [...new Set(nz)].sort((a, b) => a - b)) {
+    if (f === minF && barre) { best.forEach((v, i) => { if (v === f) fingers[i] = 1; }); next = 2; continue; }
+    best.forEach((v, i) => { if (v === f) fingers[i] = next++; });
+  }
+  return { frets: best, fingers, ...(barre ? { barre: minF } : {}) };
+}
+
 // Best playable shape for a chord symbol, or null. Prefers an open shape,
 // then the lower-fret barre shape. Every candidate is validated.
 const shapeCache = new Map();
@@ -254,8 +370,12 @@ function chordShape(symbol) {
         .sort((a, b) => Math.max(0, ...a.frets) - Math.max(0, ...b.frets));
       if (valid.length) result = { ...valid[0], symbol: s.bass ? symbol : plain, ...(s.bass ? {} : {}) };
       else if (s.bass) {
-        const fallback = chordShape(plain);
-        if (fallback) result = { ...fallback, symbol: plain, bassNote: s.bass, simplified: true };
+        const inv = findSlashInversion(symbol);
+        if (inv && validateShape(symbol, inv).ok) result = { ...inv, symbol };
+        else {
+          const fallback = chordShape(plain);
+          if (fallback) result = { ...fallback, symbol: plain, bassNote: s.bass, simplified: true };
+        }
       }
     }
   }

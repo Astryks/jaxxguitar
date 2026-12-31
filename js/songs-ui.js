@@ -283,7 +283,8 @@ function openSong(panel, song, { autoplay = false } = {}) {
       <div class="jg-instrument-host"></div>
     </div>`;
   // Room on the fretboard for the highest solo lick (they sit in box 1, up to fret 17).
-  const topFret = Math.max(12, ...(song.solos || []).map((so) => (licksFor(so.scale, { tuningDown: capoDown })?.fret || 0) + 3));
+  const chordMaxFret = Math.max(0, ...(song.chords || []).map((c) => Math.max(0, ...(chordShape(c)?.frets || [0]))));
+  const topFret = Math.max(12, chordMaxFret, ...(song.solos || []).map((so) => (licksFor(so.scale, { tuningDown: capoDown })?.fret || 0) + 3));
   const inst = mountInstrument(panel.querySelector(".jg-instrument-host"), { frets: topFret, fit: true });
   let pattern = songPattern(song);
   let lickRaf = null;

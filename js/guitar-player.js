@@ -98,7 +98,7 @@ function createGuitarPlayer({ fb, highway, items, bpm = 80, mode = "listen", spe
   let curPtr = 0;
   function frame(now) {
     if (!running) return;
-    const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000);
+    const dt = last === null ? 0 : Math.min(1.0, (now - last) / 1000);
     last = now;
     let next = clock + dt;
     const gate = mode === "wait" ? gates[gi] : null;

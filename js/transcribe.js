@@ -9,6 +9,7 @@
 // visualizer built just for uploads.
 
 import { getAudioContext } from "./guitar-audio.js";
+import { findChords } from "./chord-finder.js";
 import { nativePlugin } from "./native-plugin.js";
 
 
@@ -251,6 +252,7 @@ async function decodeNatively(file, ctx) {
 }
 
 let lastModel = null;
+let bpInstance = null;
 async function transcribeFile(file, onStatus = () => {}) {
   lastModel = null;
   let audioBuffer;
@@ -285,12 +287,15 @@ async function transcribeFile(file, onStatus = () => {}) {
   // means a genuinely different problem than "no internet" (nothing is
   // fetched remotely anymore) - most likely the browser lacking
   // WebGL/WASM support that TensorFlow.js needs.
-  let BasicPitch, outputToNotesPoly, addPitchBendsToNoteEvents, noteFramesToTime, basicPitch;
+  let outputToNotesPoly, addPitchBendsToNoteEvents, noteFramesToTime, tf, basicPitch;
   try {
     onStatus("Waking up the listening robot…");
-    ({ BasicPitch, outputToNotesPoly, addPitchBendsToNoteEvents, noteFramesToTime } =
-      await import("./vendor/basic-pitch/basic-pitch.bundle.js"));
-    basicPitch = new BasicPitch(new URL("./vendor/basic-pitch/model/model.json", import.meta.url).href);
+    const bp = await import("./vendor/basic-pitch/basic-pitch.bundle.js");
+    ({ outputToNotesPoly, addPitchBendsToNoteEvents, noteFramesToTime, tf } = bp);
+    // One model for the whole visit: a new one per song kept every earlier
+    // copy's weights in memory.
+    if (!bpInstance) bpInstance = new bp.BasicPitch(new URL("./vendor/basic-pitch/model/model.json", import.meta.url).href);
+    basicPitch = bpInstance;
   } catch (err) {
     throw new Error(`The note finder couldn't start on this device (${err.message}). Try another browser, or the Jaxx Guitar app.`);
   }
@@ -300,15 +305,25 @@ async function transcribeFile(file, onStatus = () => {}) {
     const onsets = [];
     const contours = [];
     onStatus("Listening for the notes (long songs take a while)…");
-    await basicPitch.evaluateModel(
-      audioBuffer,
-      (f, o, c) => {
-        frames.push(...f);
-        onsets.push(...o);
-        contours.push(...c);
-      },
-      (progress) => onStatus(`Listening for the notes… ${Math.round(progress * 100)}%`)
-    );
+    // basic-pitch 1.0.1 never frees the tensors it makes for each 2-second
+    // window, so every upload was slower than the last (2 s, 13 s, 129 s for
+    // the same clip). A scope frees them; the model's own weights are loaded
+    // first so they stay.
+    await basicPitch.model;
+    tf.engine().startScope();
+    try {
+      await basicPitch.evaluateModel(
+        audioBuffer,
+        (f, o, c) => {
+          frames.push(...f);
+          onsets.push(...o);
+          contours.push(...c);
+        },
+        (progress) => onStatus(`Listening for the notes… ${Math.round(progress * 100)}%`)
+      );
+    } finally {
+      tf.engine().endScope();
+    }
     // Item 44: this used to call outputToNotesPoly with onsetThresh/
     // frameThresh loosened to 0.25/0.25 - the library's own real
     // defaults, visible in its source, are 0.5/0.3. That's a real cause
@@ -334,75 +349,15 @@ async function transcribeFile(file, onStatus = () => {}) {
 // Item 57: "Easy mode" = the song's CHORDS, as simple shapes you can
 // actually play. (Item 56's version only thinned the raw notes out,
 // which still left awkward 4-note clusters spread over the keyboard.)
-// For each time window, every detected note adds its overlap time to
-// its pitch class (bass notes count extra - they usually spell the
-// root); each of the 24 major/minor triads is scored by how much of
-// that weight its 3 notes cover minus a penalty for weight outside it,
-// with a small bonus when the bass note is the chord's root. The
-// winner is drawn as a beginner shape: left hand = the root below
-// Middle C, right hand = the root-position triad in the octave around
-// Middle C. Back-to-back windows with the same chord merge into one
-// held block. A best guess from the recording - labelled as such.
-// Spellings as most chord charts write them (Eb/Ab/Bb majors, C#m/F#m/G#m minors).
-const MAJOR_NAMES = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-const MINOR_NAMES = ["Cm", "C#m", "Dm", "D#m", "Em", "Fm", "F#m", "Gm", "G#m", "Am", "Bbm", "Bm"];
-function chordName(pc, minor) {
-  return (minor ? MINOR_NAMES : MAJOR_NAMES)[pc];
-}
-
-// `keyProfile` = the whole song's pitch-class weights (0-1). When a
-// moment only has a root and fifth (no third - common in bass + power
-// chords), major and minor tie; the song's own key decides which third
-// it most likely is, instead of always picking major (which put
-// non-key chords like Ab major into a B-major song).
-function recognizeChord(weights, bassPc, keyProfile) {
-  const total = weights.reduce((a, b) => a + b, 0);
-  if (total < 0.05) return null;
-  let best = null;
-  for (let root = 0; root < 12; root++) {
-    for (const minor of [false, true]) {
-      const pcs = [root, (root + (minor ? 3 : 4)) % 12, (root + 7) % 12];
-      const inside = pcs.reduce((a, pc) => a + weights[pc], 0);
-      const third = (root + (minor ? 3 : 4)) % 12;
-      let score = inside - 0.5 * (total - inside) + (bassPc === root ? 0.15 * total : 0);
-      if (keyProfile) score += 0.1 * total * keyProfile[third];
-      // The chord must actually contain its root and third or fifth.
-      if (weights[root] < 0.05 * total) score -= total;
-      if (!best || score > best.score) best = { root, minor, score };
-    }
-  }
-  return best;
-}
-
-function simplifyToChords(highwayNotes, { windowSec = 1, offsetSec = 0 } = {}) {
-  if (!highwayNotes.length) return [];
-  const end = Math.max(...highwayNotes.map((n) => n.time + n.duration));
-  const keyProfile = new Array(12).fill(0);
-  highwayNotes.forEach((n) => { keyProfile[n.midi % 12] += n.duration; });
-  const maxPc = Math.max(...keyProfile) || 1;
-  for (let i = 0; i < 12; i++) keyProfile[i] /= maxPc;
-  const blocks = [];
-  for (let t = Math.max(0, offsetSec % windowSec); t < end; t += windowSec) {
-    const w = new Array(12).fill(0);
-    let bass = null;
-    highwayNotes.forEach((n) => {
-      const ov = Math.min(t + windowSec, n.time + n.duration) - Math.max(t, n.time);
-      if (ov <= 0) return;
-      w[n.midi % 12] += ov * (n.midi < 52 ? 1.5 : 1);
-      if (n.midi < 55 && (!bass || n.midi < bass.midi || (n.midi === bass.midi && ov > bass.ov))) bass = { midi: n.midi, ov };
-    });
-    const chord = recognizeChord(w, bass ? bass.midi % 12 : null, keyProfile);
-    const prev = blocks[blocks.length - 1];
-    if (!chord) continue;
-    if (prev && prev.root === chord.root && prev.minor === chord.minor && Math.abs(prev.end - t) < 1e-6) {
-      prev.end = t + windowSec;
-      continue;
-    }
-    blocks.push({ root: chord.root, minor: chord.minor, start: t, end: t + windowSec });
-  }
+// chord-finder.js reads the whole song and finds the chords; each one is
+// drawn as a beginner shape: left hand = the root below Middle C, right hand
+// = the root-position triad in the octave around Middle C. A best guess from
+// the recording, labelled as such.
+function simplifyToChords(highwayNotes) {
+  const blocks = findChords(highwayNotes).chords;
   const out = [];
   blocks.forEach((b) => {
-    const label = chordName(b.root, b.minor);
+    const label = b.name;
     let rh = 60 + b.root;
     if (rh > 66) rh -= 12; // keep the right hand's root within F#3..F#4, around Middle C
     const triad = [rh, rh + (b.minor ? 3 : 4), rh + 7];
