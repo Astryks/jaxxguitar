@@ -14,6 +14,7 @@
 const STEP = 0.1; // seconds
 const CHANGE_COST = 12; // how much better a new chord must be to switch to it
 const KEY_WEIGHT = 0.3; // a nudge towards chords in the song's key
+const SCALE_WEIGHT = 6; // how much the notes themselves decide the key
 const SHARPS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const FLATS = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 const FLAT_KEYS = new Set([5, 10, 3, 8, 1]); // F, Bb, Eb, Ab, Db major (and their minors)
@@ -95,10 +96,15 @@ function findChords(notes) {
   let path = bestPath();
   const time = new Float64Array(24);
   path.forEach((s) => { time[s]++; });
+  // The key also has to fit all the notes heard, not just the chords guessed.
+  const total = Array.from({ length: 12 }, (_, pc) => sum(heard.map((h) => h[pc])));
+  const allNotes = sum(total) || 1;
+  const scaleShare = (k) => sum([0, 2, 4, 5, 7, 9, 11].map((step) => total[(k + step) % 12])) / allNotes;
   let key = 0;
   let bestKey = -1;
   for (let k = 0; k < 12; k++) {
-    const v = sum(chordsInKey(k).map((s) => time[s])) + 0.15 * (time[stateOf(k, false)] + time[stateOf(k + 9, true)]) + 0.05 * time[stateOf(k + 7, false)];
+    const v = sum(chordsInKey(k).map((s) => time[s])) + 0.15 * (time[stateOf(k, false)] + time[stateOf(k + 9, true)]) + 0.05 * time[stateOf(k + 7, false)]
+      + SCALE_WEIGHT * scaleShare(k) * path.length;
     if (v > bestKey) { bestKey = v; key = k; }
   }
   const inKey = new Set(chordsInKey(key));
