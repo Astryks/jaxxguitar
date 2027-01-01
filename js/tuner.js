@@ -1,8 +1,8 @@
 import { isLefty } from "./settings.js";
 import { icon } from "./icons.js";
 // Per-string guitar tuner: pick a string, hear a reference tone, and
-// watch the needle. It turns green once the string stays within ±7 cents
-// for a second, about what a clip-on tuner shows as "in".
+// watch the needle. It turns green once the string stays within ±5 cents
+// for a second.
 // The Tuner tab can also tune to Drop D, DADGAD and Open G.
 //
 // 2026-11 owner feedback: it used to jump to the next string by itself,
@@ -152,7 +152,7 @@ function renderStringTuner(container, { tunings = false } = {}) {
   const widget = createTunerWidget(host, t.midi[0], {
     label: "Start listening",
     targetName: shortName(t, 0),
-    tolerance: 7,
+    tolerance: 5,
     holdMs: 1000,
     onListening: (on) => {
       if (on && container.isConnected) playRef(); // hear the note, then match it

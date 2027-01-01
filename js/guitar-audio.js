@@ -77,7 +77,15 @@ function pluckBuffer(midi, seconds = 2.6) {
   if (cache.has(key)) return cache.get(key);
   const rate = c.sampleRate;
   const freq = 440 * Math.pow(2, (midi - 69) / 12);
-  const period = Math.max(2, Math.round(rate / freq));
+  // One trip round the loop must take exactly one period. The averaging
+  // below takes half a sample off, and a whole-sample line can't hold the
+  // rest (that made notes up to 8 cents sharp on the open strings and 30
+  // high up the neck), so an all-pass filter adds the missing fraction.
+  const want = rate / freq + 0.5;
+  const period = Math.max(2, Math.floor(want - 0.1));
+  const frac = want - period; // 0.1 to 1.1 samples
+  const ap = (1 - frac) / (1 + frac);
+  let apIn = 0, apOut = 0;
   const len = Math.floor(rate * seconds);
   const buf = c.createBuffer(1, len, rate);
   const out = buf.getChannelData(0);
@@ -96,7 +104,9 @@ function pluckBuffer(midi, seconds = 2.6) {
     const next = (idx + 1) % period;
     const v = decay * 0.5 * (line[idx] + line[next]);
     out[i] = line[idx];
-    line[idx] = v;
+    apOut = ap * v + apIn - ap * apOut;
+    apIn = v;
+    line[idx] = apOut;
     idx = next;
   }
   // Small fade-in/out to avoid clicks

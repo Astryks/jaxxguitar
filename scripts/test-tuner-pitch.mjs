@@ -26,7 +26,7 @@ const STRINGS = [["low E", 40], ["A", 45], ["D", 50], ["G", 55], ["B", 59], ["hi
 const OPEN = STRINGS.map(([, m]) => m);
 const DETUNES = [0, -10, 10, -30, 30];
 const FRAME = 4096;
-const TOL = 7; // the Tuner tab's in-tune window (cents)
+const TOL = 5; // the Tuner tab's in-tune window (cents)
 
 let seed = 12345;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648) * 2 - 1;
