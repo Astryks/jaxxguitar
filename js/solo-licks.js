@@ -7,7 +7,7 @@ import { midiAt } from "./guitar-theory.js";
 
 // "B minor pentatonic, box 1 at 7th fret" -> { root: 11, minor: true, blues }
 function parseScale(text) {
-  const m = /\b([A-G])(#|b|♯|♭)?\s*(major|minor|blues|dorian|mixolydian|aeolian|natural minor|harmonic minor)?/i.exec(String(text || ""));
+  const m = /\b([A-G])(#|b|♯|♭)?(?![a-ln-z])\s*(major|minor|blues|dorian|mixolydian|aeolian|natural minor|harmonic minor)?/i.exec(String(text || ""));
   if (!m) return null;
   const name = m[1] + (m[2] ? (m[2] === "♯" ? "#" : m[2] === "♭" ? "b" : m[2]) : "");
   const root = PITCH_CLASS[name];

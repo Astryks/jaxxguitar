@@ -18,11 +18,11 @@ const C = isGuitar ? {
   name: "Jaxx Guitar", store: "Jaxx Guitar: Free Lessons", id: "6819445036", site: "https://jaxxguitar.com",
   inst: "guitar", accent: "#b85c1e", bg: "#fbf4ea", image: "https://jaxxguitar.com/assets/og-image.jpg",
   icon: "https://jaxxguitar.com/assets/icons/icon-512.png", sibling: { name: "Hayden Keys", url: "https://haydenkeys.com", what: "piano" },
-  tagline: "Free guitar lessons inspired by the iconic guitars of the legends: 65+ lessons, 270 songs, a mic tuner and play-along fretboard. No ads, no account, ever.",
-  lead: "Learn guitar for free, from your very first chord to full songs. 65+ guided lessons, 270 songs with chord diagrams, and a built-in mic tuner, all in one app. No ads. No account. No paywall.",
+  tagline: "Free guitar lessons inspired by the iconic guitars of the legends: 65+ lessons, 280 songs, a mic tuner and play-along fretboard. No ads, no account, ever.",
+  lead: "Learn guitar for free, from your very first chord to full songs. 65+ guided lessons, 280 songs with chord diagrams, and a built-in mic tuner, all in one app. No ads. No account. No paywall.",
   features: [
     ["Learn step by step", "65+ lessons that take you from the basics to barre chords and solos, teacher videos that show what your hands should do, daily review and streaks."],
-    ["Play 270 songs", "Chord diagrams for every song, capo and key info, solo cards for lead parts, and upload any song to get its chords, worked out on your device."],
+    ["Play 280 songs", "Chord diagrams for every song, capo and key info, solo cards for lead parts, and upload any song to get its chords, worked out on your device."],
     ["Falling notes on a fretboard", "Three modes: Listen to hear it first, Wait for me (it listens to your guitar and waits for the right note), and Play in time."],
     ["Tune up in seconds", "The mic tuner supports Standard, Drop D, DADGAD and Open G tunings."],
     ["Train your ear and timing", "Chord Ear Gym teaches you to recognise chords by sound, plus a built-in metronome."],
@@ -70,11 +70,21 @@ const FN = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 function guitarFrets(sym) {
   try { const s = gt.chordShape(sym); return s ? s.frets.map((f) => (f < 0 ? "x" : f)).join(" ") : null; } catch { return null; }
 }
+// Chord notes by letter: a third is always two letters up (C minor is C Eb G, not C D# G).
+const DEGREE = [0, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6];
+const LETTERS = "CDEFGAB", NATURAL = [0, 2, 4, 5, 7, 9, 11];
+function spell(root, midi) {
+  const r = NATURAL[LETTERS.indexOf(root[0])] + (root[1] === "#" ? 1 : root[1] === "b" ? -1 : 0);
+  const up = (((midi - r) % 12) + 12) % 12;
+  const i = (LETTERS.indexOf(root[0]) + DEGREE[up]) % 7;
+  const off = ((((midi - NATURAL[i]) % 12) + 18) % 12) - 6;
+  return Math.abs(off) > 1 ? (root[1] === "b" ? FN : NN)[((midi % 12) + 12) % 12] : LETTERS[i] + (off === 1 ? "#" : off === -1 ? "b" : "");
+}
 function pianoNotes(sym) {
   if (!cu) return null;
-  const flat = /b/.test(sym.slice(1, 2)) || ["F", "Dm", "Gm", "Cm", "Fm"].includes(sym);
   const m = cu.chordSymbolToMidi(sym);
-  return m.length ? m.map((n) => (flat ? FN : NN)[n % 12]).join(" - ") : null;
+  const root = /^[A-G][#b]?/.exec(sym)?.[0];
+  return m.length && root ? m.map((n) => spell(root, n)).join(" - ") : null;
 }
 function chordTable(chords) {
   const rows = chords.map((c) => {
@@ -195,12 +205,12 @@ ${sameKey.length ? `<h2>More songs in ${esc(s.key)}</h2><ul>${sameKey.map((o) =>
 files["songs/index.html"] = page({ rel: "songs/index.html", title: `Easy ${C.inst} chords for ${songs.length} popular songs | ${C.name}`,
   desc: `Key and chords for ${songs.length} popular songs on the ${C.inst}, for beginners. Chord names only, no lyrics. Play them in ${C.name}, free.`,
   h1: `${cap(C.inst)} chords for popular songs`,
-  body: `<p>Each page shows the song's key and the chord names you need. No lyrics. The app has ${isGuitar ? "270" : "240+"} songs in total.</p>
+  body: `<p>Each page shows the song's key and the chord names you need. No lyrics. The app has ${isGuitar ? "280" : "240+"} songs in total.</p>
 <ul class="list">${songs.map((s) => `<li><a href="${s.slug}.html">${esc(s.title)}</a> - ${esc(s.artist)}</li>`).join("")}</ul>` });
 
 // --- learn pages ------------------------------------------------------------
 const songLink = (s) => `<a href="../songs/${s.slug}.html">${esc(s.title)} - ${esc(s.artist)}</a>`;
-const fourChord = songs.filter((s) => s.oneFiveSixFourMatch || ONE_FIVE_SIX_FOUR_SONGS?.some((o) => o.title === s.title));
+const fourChord = songs.filter((s) => s.oneFiveSixFourMatch === "exact"); // "variant" songs use the same chords in another order
 const beginner = songs.filter((s) => s.difficulty === "Beginner");
 const learn = [];
 if (isGuitar) {
@@ -215,7 +225,7 @@ ${fourChord.length ? `<h2>Songs that use the same I - V - vi - IV pattern</h2><p
     ["guitar-chord-chart", "Guitar chord chart for beginners", "Free beginner guitar chord chart: the common open chords C, D, E, G, A, Am, Em, Dm and more, with fret numbers for every string.",
       `<p>These are the open chords most songs for beginners use. Read the numbers from the thickest string (low E) to the thinnest (high e). <strong>x</strong> means don't play that string and <strong>0</strong> means play it open.</p>
 ${chordTable(["C", "D", "E", "G", "A", "Am", "Em", "Dm", "E7", "A7", "D7", "B7", "F"])}
-<p>F is the first barre chord most players learn. In ${C.name}, Practice → All chords covers 12 roots × 10 chord types.</p>`],
+<p>F is the first barre chord most players learn. In ${C.name}, Practice → All chords covers 12 roots × 7 chord types.</p>`],
     ["how-to-tune-a-guitar", "How to tune a guitar (Standard, Drop D, DADGAD, Open G)", "How to tune a guitar for beginners: standard tuning E A D G B E, plus Drop D, DADGAD and Open G. Use the free mic tuner in Jaxx Guitar.",
       `<p>Tune before every practice. Even perfect chords sound wrong on an out-of-tune guitar.</p>
 <table class="chords"><thead><tr><th>Tuning</th><th>Strings, low to high</th></tr></thead><tbody>
@@ -236,7 +246,7 @@ ${(() => { const ex = songs.map((s) => ({ s, c: gt.suggestCapo([...new Set(s.cho
 <p>${C.name} has a left-handed mode that flips the fretboard and the chord diagrams so they match a left-handed guitar. The chords themselves are the same: start with <a href="beginner-guitar-chords.html">G, D, Em and C</a>.</p>`],
   );
 } else {
-  const triad = (r, minor) => { const i = minor ? [0, 3, 7] : [0, 4, 7]; const n = NN.indexOf(r); return i.map((x) => NN[(n + x) % 12]).join(" - "); };
+  const triad = (r, minor) => { const i = minor ? [0, 3, 7] : [0, 4, 7]; const n = FN.includes(r) ? FN.indexOf(r) : NN.indexOf(r); return i.map((x) => spell(r, n + x)).join(" - "); };
   learn.push(
     ["beginner-piano-chords", "Beginner piano chords: G, D, Em and C", "Learn your first piano chords, G, D, Em and C, the 1-5-6-4 pattern behind hundreds of songs. Notes for each chord, free.",
       `<p>Hayden Keys starts with four chords: <strong>G, D, Em and C</strong>. In the key of G major they are chords 1, 5, 6 and 4, so the loop is called 1 - 5 - 6 - 4 (I - V - vi - IV). It sits under a huge number of pop songs.</p>
@@ -245,7 +255,7 @@ ${chordTable(["G", "D", "Em", "C"])}
 ${fourChord.length ? `<h2>Songs that use the 1-5-6-4 pattern</h2><ul class="list">${fourChord.map((s) => `<li>${songLink(s)}</li>`).join("")}</ul>` : ""}`],
     ["piano-chord-chart", "Piano chord chart: every major and minor chord", "Free piano chord chart with the notes of all 12 major and 12 minor chords. A simple reference for beginners.",
       `<p>A major chord is a root, a major third (4 semitones up) and a fifth (7 semitones up). A minor chord lowers the middle note by one semitone.</p>
-<table class="chords"><thead><tr><th>Root</th><th>Major</th><th>Minor</th></tr></thead><tbody>${NN.map((r) => `<tr><th scope="row">${r}</th><td>${triad(r, false)}</td><td>${triad(r, true)}</td></tr>`).join("")}</tbody></table>
+<table class="chords"><thead><tr><th>Root</th><th>Major</th><th>Minor</th></tr></thead><tbody>${["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"].map((r) => `<tr><th scope="row">${r}</th><td>${triad(r, false)}</td><td>${triad(r, true)}</td></tr>`).join("")}</tbody></table>
 <p>Chord Ear Gym in ${C.name} teaches you to recognise 24 chords by sound.</p>`],
     ["find-middle-c", "How to find middle C on the piano", "How to find middle C on any piano or keyboard: look for the groups of two black keys. A first piano lesson for beginners.",
       `<p>Black keys come in groups of two and three. <strong>Every C is the white key just to the left of a group of two black keys.</strong> Middle C (also called C4) is the C closest to the middle of the keyboard, usually right in front of you when you sit centred.</p>

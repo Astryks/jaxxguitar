@@ -204,7 +204,7 @@ const PRE = [
     id: "p-fretboard", pre: true, title: "The fretboard", subtitle: "Frets are half-steps",
     pages: [
       { html: `<h3>Each fret is one half-step higher.</h3>
-        <p>Press a string just behind the 1st fret and it sounds one step higher than open; the 2nd fret, one more; and so on. At the <strong>12th fret</strong> (the double dot) you're back to the same note name, one octave higher.</p>
+        <p>Press a string just behind the 1st fret and it sounds one half-step higher than open; the 2nd fret, one more; and so on. At the <strong>12th fret</strong> (the double dot) you're back to the same note name, one octave higher.</p>
         <p>The notes on the low E string, which you'll use to find chords later:</p>`,
         notes: [[0, "E"], [1, "F"], [3, "G"], [5, "A"], [7, "B"], [8, "C"], [10, "D"], [12, "E"]].map(([f, l]) => ({ string: 0, fret: f, label: l })) },
       { html: `<h3>Try it: find notes on the fretboard.</h3><p>Tap the note asked for (on the string it names).</p>`, fretQuiz: { count: 6 } },
@@ -275,6 +275,7 @@ const PRE = [
         </ul>
         <h3>Pick thickness</h3>
         <table class="jg-table">
+          <tr><th>Pick</th><th>Good for</th></tr>
           <tr><th>Thin (about 0.4–0.6 mm)</th><td>Flexible and forgiving - great for strumming acoustic chords.</td></tr>
           <tr><th>Medium (about 0.6–0.8 mm)</th><td>The all-rounder: strumming and single notes. A good first pick.</td></tr>
           <tr><th>Heavy (1 mm and up)</th><td>Stiff and precise - for solos and fast picking.</td></tr>
@@ -332,7 +333,7 @@ const LESSON1_CARDS = [
   { say: `Song 3: <b>Stand By Me</b> by Ben E. King 🎵<br>Yes: <b>G, Em, C and D</b> again!`, want: { song: "Stand By Me", tap: "Next →" }, done: "Three songs with 4 chords! 🏆" },
   { say: `Quiz time! 🧠<br>Which of these songs can you play with <b>G, Em, C and D</b>?<br><small>(Some need a <b>capo</b>, a clip that moves the same shapes higher. More on that in Lesson 2!)</small>`,
     want: { allCorrect: "<b>Correct!</b> In fact, <b>all of them</b> use these chords! 🤯", options: ["I'm Yours (Jason Mraz)", "Zombie (The Cranberries)", "Let It Be (The Beatles)", "Out of Reach (Gabrielle)"] }, done: "4 chords, so many songs! 🎉" },
-  { say: `Your turn! 🔎<br>Find <b>any other song you like</b> with these 4 chords and play it.<br>• Search online for "<b>songs with G Em C D</b>".<br>• Look in the <b>Songs</b> tab: every song shows its easy chords.<br>• Or tap <b>Upload any song</b> on the home screen and we'll find its chords.`, want: { tap: "I'll find my song! 🎸" }, done: "Happy hunting! 🎶" },
+  { say: `Your turn! 🔎<br>Find <b>any other song you like</b> with these 4 chords and play it.<br>• Search online for "<b>songs with G Em C D</b>".<br>• Look in the <b>Songs</b> tab: every song shows its easy chords.<br>• Or tap <b>Upload a song</b> on the home screen and we'll find its chords.`, want: { tap: "I'll find my song! 🎸" }, done: "Happy hunting! 🎶" },
 ];
 // Lesson 2.1: strumming and smooth changes (the old Strumming and
 // Changing chords lessons, trimmed to the G, Em, C, D you know).
@@ -509,8 +510,8 @@ const BEGINNER = [
           <li><strong>Fret-hand mute:</strong> let the underside of your index finger lightly touch the thinner strings. Now even a wild strum only sounds the power chord.</li>
           <li><strong>The chuck:</strong> on acoustic, slap your strumming hand flat onto the strings on beats 2 and 4. It clicks like a snare drum.</li>
         </ul>
-        <p>Try it: palm-muted E5, all down-strums, steady eighth notes. Lift your palm for the last two to hear the difference.</p>`,
-        diagrams: ["E5"],
+        <p>Try it: three rounds of palm-muted E5, all down-strums, steady eighth notes. Then lift your palm for G5 and A5 to hear the difference.</p>`,
+        diagrams: ["E5", "G5", "A5"],
         practice: { items: () => chordTimeline(shapes(["E5", "E5", "E5", "G5", "A5"]), { beatsPerChord: 2, pattern: ["down", "down", "down", "down"] }), bpm: 80, modes: ["listen", "wait"], label: "Palm-muted E5 chugs" } },
       { html: `<h3>Michael Jackson's "Beat It" 🕺</h3>
         <p>"Beat It" (1982) is Michael Jackson's rock song: a tough guitar riff, and a solo by <strong>Eddie Van Halen</strong>. The whole song sits on two chords, <strong>E♭m and D♭</strong>, with <strong>B</strong> for the turn in each verse.</p>
@@ -557,7 +558,7 @@ const BEGINNER = [
         <ul>
           <li><strong>E shape</strong> (root on the thick low E string): <strong>F</strong> at fret 1, <strong>G</strong> at 3, <strong>A</strong> at 5.</li>
           <li><strong>A shape</strong> (root on the A string): <strong>B</strong> at fret 2, <strong>C</strong> at 3, <strong>D</strong> at 5, <strong>E</strong> at 7.</li>
-          <li>For the <strong>minor</strong>, lift one finger: the E shape becomes the Em shape, the A shape becomes the Am shape.</li>
+          <li>For the <strong>minor</strong>, change one note. E shape: lift your middle finger, and it becomes the Em shape. A shape: switch to the Am shape, where the note on the B string moves down one fret.</li>
         </ul>
         <p class="jg-note">Learn F, Fm, Bm and B first: they come up the most. The rest are the same two shapes, slid along the neck.</p>`,
         diagrams: BARRE_SET },
@@ -568,12 +569,12 @@ const BEGINNER = [
     id: "lesson-creep", title: "Song study: Creep", subtitle: "Radiohead, 1992. Four barre chords",
     pages: [
       { html: `<h3>Creep, by Radiohead</h3>
-        <p>A huge 90s rock song, and a perfect first <strong>barre-chord song</strong>: the same <strong>4 chords</strong> loop the whole way through: <strong>G – B – C – Cm</strong>, each for one bar (4 beats).</p>
+        <p>A huge 90s rock song, and a perfect first <strong>barre-chord song</strong>: the same <strong>4 chords</strong> loop the whole way through: <strong>G – B – C – Cm</strong>, each for two bars (8 beats).</p>
         <p>All four are barre shapes: <strong>G</strong> is the E-shape at fret 3, <strong>B</strong> is the A-shape at fret 2, <strong>C</strong> is the A-shape at fret 3, and <strong>Cm</strong> is the A-minor shape at fret 3. Going from C to Cm, only one note changes: the B string drops one fret.</p>
         <p class="jg-note">Too hard for now? Strum just the 4 thinnest strings of each shape while your barre finger gets stronger. We only teach the chords here, no lyrics or tab.</p>`,
         diagrams: [CREEP.G, CREEP.B, CREEP.C, CREEP.Cm], video: "creep" },
       { html: `<h3>Play along: G – B – C – Cm</h3>
-        <p>Four strums per chord. Listen first, then try <strong>Wait for me</strong>. Listen out for the loud, crunchy strums the guitarist adds before the chorus!</p>`,
+        <p>Eight strums per chord (two bars). Listen first, then try <strong>Wait for me</strong>. Listen out for the loud, crunchy strums the guitarist adds before the chorus!</p>`,
         diagrams: [CREEP.G, CREEP.B, CREEP.C, CREEP.Cm],
         practice: { items: creepItems, bpm: 92, modes: ["listen", "wait"], label: "Creep: G – B – C – Cm", drums: true } },
     ],
@@ -594,7 +595,7 @@ const BEGINNER = [
         <p>Most of them are an open chord you know, with <strong>one finger added or moved</strong>. Tap each to hear it.</p>`,
         diagrams: ["A7", "D7", "E7", "Cmaj7", "Fmaj7", "Dsus2", "Dsus4", "Asus4", "Cadd9"] },
       { html: `<h3>A song full of jargon chords: Wonderwall</h3>
-        <p>Oasis's <em>Wonderwall</em> (1995), with a capo on fret 2, loops <strong>Em7 – G – Dsus4 – A7sus4</strong>. Big names, but it's the <strong>rock-star G</strong> trick from Changing chords: your ring and pinky stay on the 3rd fret of the two thinnest strings the <strong>whole time</strong>, and only the other fingers move. Strum D · D U · U D U.</p>
+        <p>Oasis's <em>Wonderwall</em> (1995), with a capo on fret 2, loops <strong>Em7 – G – Dsus4 – A7sus4</strong>. Big names, but it's the <strong>rock-star G</strong> trick from Strumming and smooth changes: your ring and pinky stay on the 3rd fret of the two thinnest strings the <strong>whole time</strong>, and only the other fingers move. Strum D · D U · U D U.</p>
         <p class="jg-note">Chords only, no lyrics or tab.</p>`,
         diagrams: [ANCHOR3.Em7, ANCHOR3.G, ANCHOR3.Dsus4, ANCHOR3.A7sus4],
         practice: { items: anchorItems(["Em7", "G", "Dsus4", "A7sus4", "Em7", "G", "Dsus4", "A7sus4"], DDUUDU), bpm: 87, modes: ["listen", "wait"], label: "Wonderwall loop" } },
@@ -614,8 +615,8 @@ const BEGINNER = [
         diagrams: ["G", "Em", "D", "C"], practice: { items: strumItems(["G", "Em", "D", "C"], DDUUDU), bpm: 92, modes: ["listen", "wait"], label: "Out of Reach chorus (capo 4): G Em D C" } },
       { html: `<h3>Out of Reach: the song</h3>`, song: "Out of Reach" },
       { html: `<h3>Christmas pop: Last Christmas</h3>
-        <p>Wham!'s 1984 Christmas hit loops just <strong>4 chords</strong> the whole way through. With a <strong>capo on fret 2</strong> they're <strong>C – Am – Dm – G</strong>, one bar each, with a bouncy <strong>D · D U · U D U</strong>.</p>`,
-        diagrams: ["C", "Am", "Dm", "G"], practice: { items: strumItems(["C", "Am", "Dm", "G"], DDUUDU), bpm: 107, modes: ["listen", "wait"], label: "Last Christmas (capo 2): C Am Dm G" } },
+        <p>Wham!'s 1984 Christmas hit loops just <strong>4 chords</strong> the whole way through. With a <strong>capo on fret 2</strong> they're <strong>C – Am – Dm – G</strong>, two bars each, with a bouncy <strong>D · D U · U D U</strong>.</p>`,
+        diagrams: ["C", "Am", "Dm", "G"], practice: { items: strumItems(["C", "C", "Am", "Am", "Dm", "Dm", "G", "G"], DDUUDU), bpm: 107, modes: ["listen", "wait"], label: "Last Christmas (capo 2): C Am Dm G" } },
       { html: `<h3>Last Christmas: the song</h3>`, song: "Last Christmas" },
       { html: `<h3>Country-pop: Love Story</h3>
         <p>Taylor Swift's <em>Love Story</em> (2008) is a country-pop classic: bright strumming on <strong>D – A – Bm – G</strong>. No capo needed. Push the strum forward with <strong>D · D U · U D U</strong> and accent the first beat of each bar.</p>`,
@@ -733,7 +734,7 @@ const INTERMEDIATE = [
         <ul>
           <li><strong>Stay close:</strong> keep your fingers a few millimetres above the strings, and the pick only just past the string.</li>
           <li><strong>Bursts:</strong> play just 3–4 notes fast, rest, repeat. Short bursts build speed without tiring your hand.</li>
-          <li><strong>Hammer-ons and pull-offs</strong> (next lesson): let your fretting fingers sound some notes so you don't have to pick every one. Runs get smooth and fast.</li>
+          <li><strong>Hammer-ons and pull-offs</strong> (coming up in Lead techniques): let your fretting fingers sound some notes so you don't have to pick every one. Runs get smooth and fast.</li>
         </ul>
         <p class="jg-note">Tips from JustinGuitar and Guitar World.</p>` },
       { html: `<h3>Try it: A minor pentatonic in groups of three</h3>
@@ -768,7 +769,7 @@ const INTERMEDIATE = [
       { html: `<h3>Try it: hammer-ons and pull-offs</h3>
         <p>Our own exercise in the A minor pentatonic box. On the G string: pick fret 5, then <strong>hammer</strong> your ring finger onto fret 7 without picking (<code>5h7</code>). Then pick 7 and <strong>pull off</strong> to 5 (<code>7p5</code>): flick the finger down off the string, don't just lift it. Same on the B string with frets 5 and 8.</p>
         <p class="jg-note">Hammer hard, right behind the fret, like a little mallet. Keep your index finger pressed on fret 5 the whole time.</p>`,
-        notes: [{ string: 3, fret: 5, label: "5", tone: "root" }, { string: 3, fret: 7, label: "7" }, { string: 4, fret: 5, label: "5" }, { string: 4, fret: 8, label: "8" }],
+        notes: [{ string: 3, fret: 5, label: "5" }, { string: 3, fret: 7, label: "7" }, { string: 4, fret: 5, label: "5" }, { string: 4, fret: 8, label: "8" }],
         practice: { items: melody([[3, 5], [3, 7], [3, 7], [3, 5], [4, 5], [4, 8], [4, 8], [4, 5], [3, 5], [3, 7], [3, 5, 2]], 0.5), bpm: 70, modes: ["listen", "wait"], mic: true, label: "5h7 7p5 on G, 5h8 8p5 on B (our own exercise)", showTab: true } },
     ],
   },
@@ -788,6 +789,7 @@ const INTERMEDIATE = [
       { html: `<h3>Every chord is a recipe</h3>
         <p>Chords are built from the notes of a scale. Count up from the chord's root note:</p>
         <table class="jg-table">
+          <tr><th>Chord</th><th>Recipe</th><th>Sound</th></tr>
           <tr><th>Major</th><td>root + 4 half-steps + 3 more (1 – 3 – 5)</td><td>happy</td></tr>
           <tr><th>Minor (m)</th><td>root + 3 half-steps + 4 more (1 – ♭3 – 5)</td><td>sad</td></tr>
           <tr><th>7 (dominant)</th><td>major + a ♭7</td><td>bluesy, wants to move</td></tr>
@@ -804,7 +806,7 @@ const INTERMEDIATE = [
           <li><strong>E-shape barre</strong>, root on the 6th string: fret 1 = F, 3 = G, 5 = A, 7 = B, 8 = C.</li>
           <li><strong>A-shape barre</strong>, root on the 5th string: fret 2 = B, 3 = C, 5 = D, 7 = E.</li>
         </ul>
-        <p>Open the <strong>Practice tab → All chords</strong> to see and hear every chord in every key, and quiz yourself. A good goal: learn 2 new chords a week, and practise switching between them.</p>`,
+        <p>Open the <strong>Practice tab → All chords</strong> to see and hear every chord in every key. Then test your ears in the <strong>Chord Ear Gym</strong>. A good goal: learn 2 new chords a week, and practise switching between them.</p>`,
         diagrams: ["F", "Fm", "F7", "Bb", "Bbm", "Bb7"] },
     ],
   },
@@ -836,7 +838,7 @@ const INTERMEDIATE = [
     pages: [
       { html: `<h3>Slash's slow-burn solos</h3>
         <p>"November Rain" is a nearly nine-minute power ballad, led by Axl Rose's piano, with big orchestra-style strings he played on a synthesizer. <strong>Slash</strong> plays melodic solos full of long bends and wide vibrato, and for the finale the band kicks into a heavier outro with his most famous solo of the song.</p>
-        <p class="jg-note">Guns N' Roses tune their guitars down a half step (to E♭), so to play along with the record you'd tune each string one half-step lower. The scales and shapes stay exactly the same.</p>
+        <p class="jg-note">Guns N' Roses tune their guitars down a half step (to E♭), but the shapes in this lesson are for normal tuning, so you can play along with the record as you are. If you do tune down a half step, play everything one fret higher.</p>
         <p>We'll practise his bends and vibrato in B minor, a comfy key for lead playing. (The song itself is in B major.) The solos are copyrighted, so here's what they're made of.</p>`, people: ["slash"], video: "november-rain" },
       { html: `<h3>Make a note sing: bend + vibrato</h3>
         <p>Slash's signature is a <strong>whole-step bend held with vibrato</strong>. In B minor pentatonic (7th position): bend the G string at the 9th fret up a whole step (to sound like the 11th fret), hold it, and add vibrato. Then the B string 10th fret bent up to the sound of the 12th.</p>
@@ -844,11 +846,11 @@ const INTERMEDIATE = [
         notes: BMIN_PENT.map((n) => ({ string: n.string, fret: n.fret, tone: n.root ? "root" : undefined, label: String(n.fret) })),
         practice: { items: scaleItems(BMIN_PENT), bpm: 70, modes: ["listen", "wait", "timed"], mic: true, label: "B minor pentatonic", showTab: true } },
       { html: `<h3>The chords under the big solo</h3>
-        <p>The last, famous solo plays over a loop of <strong>Bm – G – A</strong> (Bm for a bar, G for a bar, A for two). Strum it first so you can hear where the solo sits, then loop it and play the B minor pentatonic over it.</p>`,
-        diagrams: ["Bm", "G", "A"],
-        practice: { items: strumItems(["Bm", "G", "A", "A", "Bm", "G", "A", "A"], DDUUDU), bpm: 78, modes: ["listen", "wait"], label: "Outro solo chords: Bm G A", drums: true } },
+        <p>The last, famous solo plays over a loop of <strong>Bm – F# – E – D – G – A</strong> (two beats each), then a big <strong>B5</strong> power chord for two bars. Strum it first so you can hear where the solo sits, then loop it and play the B minor pentatonic over it.</p>`,
+        diagrams: ["Bm", "F#", "E", "D", "G", "A", "B5"],
+        practice: { items: () => chordTimeline(shapes(["Bm", "F#", "E", "D", "G", "A", "B5", "B5", "B5", "B5"]), { beatsPerChord: 2, pattern: ["down", "down", "down", "down"] }), bpm: 78, modes: ["listen", "wait"], label: "Outro solo chords: Bm F# E D G A B5", drums: true } },
       { html: `<h3>Our own lick: a slow bend that sings</h3>
-        <p>In Slash's style but <strong>our own notes</strong>: climb the box, land on <strong>A</strong> on the B string and hold it with vibrato (or bend the G string at fret 9 up to it), then fall back to <strong>B</strong>. Leave space after it, like he does.</p>`,
+        <p>In Slash's style but <strong>our own notes</strong>: climb the box, land on <strong>A</strong> on the B string and hold it with vibrato, then fall back to <strong>B</strong>. Leave space after it, like he does.</p>`,
         notes: BMIN_PENT.map((n) => ({ string: n.string, fret: n.fret, tone: n.root ? "root" : undefined, label: String(n.fret) })),
         practice: { items: melody([[3, 7, 0.5], [3, 9, 0.5], [4, 7, 0.5], [4, 10, 2.5], [4, 7, 0.5], [3, 9, 0.5], [3, 7, 1], [2, 9, 2]]), bpm: 70, modes: ["listen", "wait", "timed"], mic: true, label: "Bend-and-hold lick in B minor (our own)", showTab: true } },
     ],
@@ -867,12 +869,12 @@ const INTERMEDIATE = [
         diagrams: ["Am", "Dm7", "Cmaj7", "Fmaj7", "Bm7b5", "E7"],
         practice: { items: () => chordTimeline(shapes(["Dm7", "Dm7/G", "Cmaj7", "Fmaj7", "Bm7b5", "E7", "Am", "Am"]), { beatsPerChord: 2, pattern: ["down", "down", "down", "down"] }), bpm: 60, modes: ["listen", "wait"], label: "Solo chords: Dm7 Dm7/G Cmaj7 Fmaj7 Bm7b5 E7 Am", drums: true } },
       { html: `<h3>The scale and the position</h3>
-        <p>Gary plays mostly in <strong>A minor pentatonic, box 1 at the 5th fret</strong> (orange dots are A), adding notes from <strong>A natural minor</strong> (B and F) for the sweet, sad sound. For the big ending he moves up the neck to the 12th-17th frets: the same box an octave higher.</p>
+        <p>Gary plays mostly in <strong>A minor pentatonic, box 1 at the 5th fret</strong> (orange dots are A), adding notes from <strong>A natural minor</strong> (B and F) for the sweet, sad sound. For the big ending he moves up the neck to the 12th-17th frets, towards the same box an octave higher (17th fret).</p>
         <p>Over each chord, aim for one of its notes: F over Fmaj7, B over Bm7♭5, G♯ over E7 (a note from A harmonic minor).</p>`,
         notes: AMIN_PENT.map((n) => ({ string: n.string, fret: n.fret, tone: n.root ? "root" : undefined, label: String(n.fret) })),
         practice: { items: scaleItems(AMIN_PENT), bpm: 70, modes: ["listen", "wait", "timed"], mic: true, label: "A minor pentatonic, 5th fret" } },
       { html: `<h3>Our own lick: climb, then hold one note</h3>
-        <p>In Gary's style but <strong>our own notes</strong>: climb the box and land on <strong>A</strong> (high e string, fret 5). <strong>Hold it for four beats</strong> with slow, even vibrato: push the string up a little and let it back, over and over, with your wrist (not just the finger). Then fall back to A on the G string.</p>
+        <p>In Gary's style but <strong>our own notes</strong>: climb the box and land on <strong>A</strong> (high e string, fret 5). <strong>Hold it for four beats</strong> with slow, even vibrato: push the string up a little and let it back, over and over, with your wrist (not just the finger). Then fall back to A on the D string (fret 7).</p>
         <p>Practise holding a note for 4 beats, then 8. A long note only sings if the vibrato stays steady and you keep the other strings quiet.</p>`,
         notes: AMIN_PENT.map((n) => ({ string: n.string, fret: n.fret, tone: n.root ? "root" : undefined, label: String(n.fret) })),
         practice: { items: melody([[3, 5, 0.5], [3, 7, 0.5], [4, 5, 0.5], [4, 8, 0.5], [5, 5, 4], [4, 8, 0.5], [4, 5, 0.5], [3, 7, 0.5], [3, 5, 0.5], [2, 7, 2]]), bpm: 66, modes: ["listen", "wait", "timed"], mic: true, label: "Climb-and-hold lick in A minor (our own)" } },
@@ -901,11 +903,11 @@ const INTERMEDIATE = [
         <p>Guns N' Roses' biggest hit starts with one of the most famous guitar intros ever: <strong>Slash</strong> picks one note at a time across a chord shape, a pattern that repeats while the bass note changes under it. He said it began as a warm-up exercise he was messing about with.</p>
         <p class="jg-note">Like November Rain, the band tune <strong>half a step down</strong>. To play along with the record, tune every string one fret lower. The shapes below stay the same. We teach the chords, the scales and our own exercises, not the riff or solos note for note.</p>`, people: ["slash"], video: "song-sweet-child-o-mine" },
       { html: `<h3>The chords: D – C – G</h3>
-        <p>The verses go round <strong>D – C – G – D</strong> (2 bars each). The chorus lifts to <strong>A – C – D</strong>. Strum with a driving <strong>D · D U · U D U</strong>.</p>`,
+        <p>The verses go round <strong>D – C – G – D</strong> (2 bars each on the record; our practice below uses 1). The chorus lifts to <strong>A – C – D</strong>. Strum with a driving <strong>D · D U · U D U</strong>.</p>`,
         diagrams: ["D", "C", "G", "A"],
         practice: { items: () => chordTimeline(shapes(["D", "C", "G", "D", "A", "C", "D", "D"]), { beatsPerChord: 4, pattern: DDUUDU }), bpm: 120, modes: ["listen", "wait"], label: "Verse D C G D, chorus A C D", drums: true } },
       { html: `<h3>The riff idea: pick a chord one string at a time</h3>
-        <p>The intro's secret is a <strong>picking pattern</strong>: hold a chord shape and pick its strings one by one in a repeating order, so the notes ring into each other. Here's <strong>our own</strong> exercise using the same idea over D, C and G (not Slash's notes). Hold each chord and pick: bass, G string, B string, high e, B, G.</p>`,
+        <p>The intro's secret is a <strong>picking pattern</strong>: hold a chord shape and pick its strings one by one in a repeating order, so the notes ring into each other. Here's <strong>our own</strong> exercise using the same idea over D, C and G (not Slash's notes). Hold each chord and pick: bass, G string, B string, high e, B, G, B, high e.</p>`,
         diagrams: ["D", "C", "G"],
         practice: { items: () => {
           const out = [];
@@ -966,7 +968,7 @@ const INTERMEDIATE = [
       { html: `<h3>The secret: a bass line that walks down</h3>
         <p>The intro keeps the <strong>A minor</strong> sound on top while the lowest note steps down one fret at a time: <strong>A → G# → G → F# → F</strong>. Each step makes a new chord name, even though your top fingers barely move:</p>
         <p><strong>Am – Am/G# – Am/G – D/F# – Fmaj7</strong>, then <strong>G</strong> and back to <strong>Am</strong>.</p>
-        <p class="jg-note">A slash chord like "Am/G#" means "Am, with G# as the lowest note". Watch the bass note on the low strings move down in the diagrams.</p>`,
+        <p class="jg-note">A slash chord like "Am/G#" means "Am, with G# as the lowest note". Watch the bass note move down in the diagrams. In our easy Fmaj7 shape the last F is on the D string, so it sounds higher than the others.</p>`,
         diagrams: ["Am", "Am/G#", "Am/G", "D/F#", "Fmaj7", "G"] },
       { html: `<h3>Fingerpick it (our own exercise)</h3>
         <p>Thumb plays the bass note, then index, middle and ring fingers play the G, B and high e strings - the p-i-m-a pattern from the Fingerpicking lesson. Go slowly with <strong>Wait for me</strong> and the microphone: hear the bass walk down underneath.</p>`,
@@ -986,7 +988,7 @@ const INTERMEDIATE = [
         practice: { items: strumItems(["C", "D", "Fmaj7", "Am", "C", "D", "Fmaj7", "Am"], DDUUDU), bpm: 72, modes: ["listen", "wait"], label: "C – D – Fmaj7 – Am", drums: true } },
       { html: `<h3>The solo: A minor pentatonic over Am – G – F</h3>
         <p>For the big ending, the band repeats <strong>Am – G – F</strong> and Page solos over it, mostly using the <strong>A minor pentatonic</strong> - the very first scale box you learned, at the <strong>5th fret</strong>. That's why it's such a great first "real" solo to explore.</p>
-        <p>Practice the box below, then make up your own lines over the loop in the Practice tab (try Am, G, F with Downs ×4). A good habit: end each phrase on a note of the current chord - <strong>A</strong> over Am, <strong>G</strong> over G, <strong>F</strong> or <strong>C</strong> over F.</p>`,
+        <p>Practice the box below, then make up your own lines over the loop in the Practice tab (try Am, G, F with Downs). A good habit: end each phrase on a note of the current chord - <strong>A</strong> over Am, <strong>G</strong> over G, <strong>F</strong> or <strong>C</strong> over F.</p>`,
         notes: AMIN_PENT.map((n) => ({ string: n.string, fret: n.fret, tone: n.root ? "root" : undefined, label: String(n.fret) })),
         practice: { items: scaleItems(AMIN_PENT), bpm: 84, modes: ["listen", "wait", "timed"], mic: true, label: "A minor pentatonic, 5th position", showTab: true } },
     ],
@@ -1000,6 +1002,7 @@ const INTERMEDIATE = [
         <p>Classical guitarists use <strong>nylon strings</strong>, play with their <strong>fingers and nails</strong> (no pick), and sit with the guitar on the {{fret}} leg (the fretting-hand side), raised by a footstool.</p>`, people: ["tarrega", "segovia"], video: "segovia" },
       { html: `<h3>Your picking fingers have Spanish names</h3>
         <table class="jg-table">
+          <tr><th>Finger</th><th>Name</th><th>Job</th></tr>
           <tr><th>p</th><td>pulgar - thumb</td><td>plays the bass strings (6, 5, 4)</td></tr>
           <tr><th>i</th><td>índice - index</td><td>usually the G string</td></tr>
           <tr><th>m</th><td>medio - middle</td><td>usually the B string</td></tr>
@@ -1047,14 +1050,14 @@ const INTERMEDIATE = [
       { html: `<h3>🇪🇸 Flamenco: the fastest strumming you'll ever see</h3>
         <p>Flamenco comes from Andalusia in southern Spain. Its guitarists - like the legendary <strong>Paco de Lucía</strong> - play with fingers and nails, tap on the guitar's body, and use the <strong>rasgueado</strong>: flicking the fingers out one after another across the strings - little finger, ring, middle, index - so fast it sounds like a drum roll.</p>
         <p>The classic flamenco chord walk is the <strong>Andalusian cadence</strong>: <strong>Am – G – F – E</strong>, falling step by step to that dramatic E chord. Below: a 4-finger rasgueado burst on each chord, then strums. Practise slowly; flamenco players spend years on this!</p>
-        <p><strong>Next song to practise:</strong> "Bamboléo" by the Gipsy Kings. Find it in <strong>Songs</strong> (capo 2, shapes Em B7 Am C), with the official video.</p>`,
+        <p><strong>Next song to practise:</strong> "Bamboléo" by the Gipsy Kings. Find it in <strong>Songs</strong> (capo 2, shapes Em Am B7), with the official video.</p>`,
         people: ["paco-de-lucia"], video: "flamenco",
         diagrams: ["Am", "G", "F", "E"],
         practice: { items: () => chordTimeline(shapes(["Am", "G", "F", "E", "Am", "G", "F", "E"]), { beatsPerChord: 4, pattern: ["down", "down", "down", "down", "down", null, "up", null, "down", "down", "down", "down", "down", null, "up", null] }), bpm: 70, modes: ["listen", "wait"], label: "Andalusian cadence with rasgueado" } },
       { html: `<h3>🇮🇹 Italy and the Godfather sound: tremolo picking</h3>
         <p>Italian mandolin players make a single note <strong>sing</strong> by picking it super fast - down-up-down-up - over and over. That's <strong>tremolo picking</strong>. It's the shimmering sound guitarists use when they play the love theme from <strong>The Godfather</strong> (1972), composed by <strong>Nino Rota</strong>.</p>
         <p>Here's the technique on our own little A minor tune (not the film's music). Pick each note four times, fast and even, with a loose wrist and tiny movements.</p>
-        <p><strong>Play the Godfather theme:</strong> its chords are in <strong>Songs</strong> ("Love Theme from The Godfather"). With a <strong>capo on fret 3</strong> they're easy A minor shapes: <strong>Am, Dm, E</strong> (and C, G, F in the middle). Strum them, then <strong>find the tune by ear</strong> with the video: it starts on the B string and moves slowly, so pick each note with tremolo.</p>
+        <p><strong>Play the Godfather theme:</strong> its chords are in <strong>Songs</strong> ("Love Theme from The Godfather"). With a <strong>capo on fret 3</strong> they're easy A minor shapes: <strong>Am, Dm, E</strong> (and C, G7, B♭ in the middle). Strum them, then <strong>find the tune by ear</strong> with the video: it starts on the B string and moves slowly, so pick each note with tremolo.</p>
         <p class="jg-note">Classical guitarists do tremolo with their fingers instead (p-a-m-i, very fast) - listen to Tárrega's <em>Recuerdos de la Alhambra</em> (1896), the most famous tremolo piece ever.</p>`,
         people: ["nino-rota"], video: "godfather-tremolo", song: "Love Theme from The Godfather",
         practice: { items: () => {
@@ -1090,7 +1093,7 @@ const INTERMEDIATE = [
           <li><strong>Congo:</strong> in Congolese rumba and soukous, guitarists play bright, fast, interlocking melodies high up the neck - <strong>Franco Luambo</strong> was nicknamed "the Sorcerer of the Guitar".</li>
           <li><strong>India:</strong> <strong>Vishwa Mohan Bhatt</strong> turned a guitar into the <strong>Mohan veena</strong>, played lying flat with a slide, bending notes like a sitar to play Indian ragas. He won a Grammy with Ry Cooder for <em>A Meeting by the River</em>.</li>
         </ul>
-        <p>Same six strings - completely different music. Which style will you try?</p>`,
+        <p>Same family of instruments - completely different music. Which style will you try?</p>`,
         people: ["ali-farka-toure"], video: "ali-farka-toure" },
     ],
   },
@@ -1178,7 +1181,7 @@ const ADVANCED = [
           <li><strong>Try the usual friends:</strong> in G, songs mostly use G, C, D and Em. In C: C, F, G and Am. In A: A, D, E and F#m. Strum each one along with the song; the one that doesn't clash is right.</li>
           <li><strong>For solos:</strong> slide your minor pentatonic box until its root is on the key note, and noodle along.</li>
         </ol>
-        <p class="jg-note">Stuck? The <strong>Upload any song</strong> button on the home screen finds the chords for you, then check them with your ears.</p>`,
+        <p class="jg-note">Stuck? The <strong>Upload a song</strong> button on the home screen finds the chords for you, then check them with your ears.</p>`,
         notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((f) => ({ string: 0, fret: f, label: ["E", "F", "F#", "G", "G#", "A", "A#", "B", "C", "C#", "D", "D#"][f] })) },
     ],
   },
