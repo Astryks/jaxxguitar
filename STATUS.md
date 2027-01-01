@@ -1,6 +1,6 @@
 # Jaxx Guitar - status
 
-_Last updated 2026-12-31._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
+_Last updated 2027-01-01._ This file is the checklist of everything requested for Jaxx Guitar, so nothing gets missed. ✅ done · 🟡 in progress / waiting on something · ⬜ not started.
 
 Repo: https://github.com/Astryks/jaxxguitar · Site: https://jaxxguitar.com (GitHub Pages) · iOS bundle: `com.jaxxguitar.app`
 
@@ -29,7 +29,7 @@ Asked: "some chords are wrong in jaxx and hayden, audit it all", check the other
 
 **Guitar shapes:** slash chords and 9sus4, 7sus2, 6sus2 and 7alt now have real shapes (147 chords, none simplified; 19 were).
 
-**App Store:** version 1.1, build 44, **submitted 2027-01-01, waiting for review**. It goes live by itself once Apple approves it.
+**App Store:** version 1.1, build 45, **submitted 2027-01-01, waiting for review** (replaces build 44). It goes live by itself once Apple approves it.
 
 **App Store questions answered 2027-01-01:** age rating (no location sharing, no dating; rating stays 13+), China security assessment (not needed) and China AI content (none). Change these if the app ever gets messaging, a chatbot or AI-made content.
 
@@ -37,7 +37,11 @@ Asked: "some chords are wrong in jaxx and hayden, audit it all", check the other
 
 **Capo fix (build 44, website too):** uploads opened on capo shapes with the setting hidden under Customise, so without a capo the chords sounded wrong. They now open on the real chords, with the capo choice above the fretboard. The Guitar sound also plays at the right pitch with a capo.
 
-**Offline cache:** `jaxx-guitar-v43`.
+**Tuner fix (build 45, website too):** the reference notes were 1 to 8 cents sharp on open strings, and up to 33 cents high up the neck. They are now exact, and the green zone is ±5 cents (was 7). Listening was already accurate. Not yet tested with a real guitar and iPhone.
+
+**Full text check (build 45, website too, PR #17):** every lesson, song and help page read and checked against the charts. Fixed three tables that lost their first row, wrong instructions (minor barre shapes, November Rain bend and solo chords, ending notes, string counting), Creep and Last Christmas bar lengths, solo licks in the wrong key for two jazz songs, the boogie shuffle rhythm, and privacy / microphone / support wording. The library is 280 songs. All 400 lesson pages and 280 songs open with no errors.
+
+**Offline cache:** `jaxx-guitar-v45`.
 
 ## 2026-12-26: Last library warnings fixed (build tool only; website and app unchanged)
 
