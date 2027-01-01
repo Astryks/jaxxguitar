@@ -29,8 +29,13 @@ Asked: "some chords are wrong in jaxx and hayden, audit it all", check the other
 
 **Guitar shapes:** slash chords and 9sus4, 7sus2, 6sus2 and 7alt now have real shapes (147 chords, none simplified; 19 were).
 
-**App Store:** version 1.1, build 43. The 1.1 page in App Store Connect is filled in (release automatically after approval) and the build is archived, but **not uploaded or submitted yet**: Xcode needs the owner to sign in again (Settings, then Accounts).
-**Offline cache:** `jaxx-guitar-v42`.
+**App Store:** version 1.1, build 44, **submitted 2027-01-01, waiting for review**. It goes live by itself once Apple approves it.
+
+**Upload test, 2027-01-01:** 12 new 30-second clips with known chords (6 piano, 6 guitar; strummed and picked; 6 keys), made with the Mac's sampled instruments and run through the files inside the app build. Right chord for 96% (piano 97.0%, guitar 95.9%) of the time. On song previews with singing and drums it was 78% against our charts, so a full mix is still a best guess.
+
+**Capo fix (build 44, website too):** uploads opened on capo shapes with the setting hidden under Customise, so without a capo the chords sounded wrong. They now open on the real chords, with the capo choice above the fretboard. The Guitar sound also plays at the right pitch with a capo.
+
+**Offline cache:** `jaxx-guitar-v43`.
 
 ## 2026-12-26: Last library warnings fixed (build tool only; website and app unchanged)
 
