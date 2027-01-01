@@ -31,6 +31,8 @@ Asked: "some chords are wrong in jaxx and hayden, audit it all", check the other
 
 **App Store:** version 1.1, build 44, **submitted 2027-01-01, waiting for review**. It goes live by itself once Apple approves it.
 
+**App Store questions answered 2027-01-01:** age rating (no location sharing, no dating; rating stays 13+), China security assessment (not needed) and China AI content (none). Change these if the app ever gets messaging, a chatbot or AI-made content.
+
 **Upload test, 2027-01-01:** 12 new 30-second clips with known chords (6 piano, 6 guitar; strummed and picked; 6 keys), made with the Mac's sampled instruments and run through the files inside the app build. Right chord for 96% (piano 97.0%, guitar 95.9%) of the time. On song previews with singing and drums it was 78% against our charts, so a full mix is still a best guess.
 
 **Capo fix (build 44, website too):** uploads opened on capo shapes with the setting hidden under Customise, so without a capo the chords sounded wrong. They now open on the real chords, with the capo choice above the fretboard. The Guitar sound also plays at the right pitch with a capo.
