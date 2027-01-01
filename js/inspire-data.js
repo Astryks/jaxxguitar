@@ -56,7 +56,7 @@ const INSPIRE_SONGS = {
   "title": "Metallica: Fade to Black (Lincoln, NE - September 6, 2018)",
   "author_name": "Metallica",
   "views": "36M",
-  "blurb": "Kirk Hammett starts on a soft acoustic guitar and the song slowly grows into a huge, emotional solo."
+  "blurb": "It starts with soft, gentle picking, and the song slowly grows into a huge, emotional solo."
  },
  "Fuel": {
   "id": "9ntSDjbkvoM",

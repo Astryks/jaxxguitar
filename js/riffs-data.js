@@ -91,8 +91,8 @@ const RIFFS = [
     id: "boogie-shuffle", title: "Boogie shuffle in A", source: "Original: the classic blues boogie pattern (a shared idiom, no song copied)",
     level: "Beginner", bpm: 100, beatsPerBar: 4, swing: true,
     tip: "Two strings at once. Keep the index on fret 2 and reach the pinky (or ring) to fret 4. Swing it: long-short, long-short.",
-    notes: [[5, 0, 0], [4, 2, 0], [5, 0, 1], [4, 2, 1], [5, 0, 2], [4, 4, 2], [5, 0, 3], [4, 4, 3],
-      [4, 0, 4], [3, 2, 4], [4, 0, 5], [3, 2, 5], [4, 0, 6], [3, 4, 6], [4, 0, 7], [3, 4, 7]],
+    notes: [[5, 4, 0], [4, 3, 4]].flatMap(([low, high, from]) => [2, 2, 4, 4].flatMap((fret, beat) =>
+      [0, 0.5].flatMap((off) => [[low, 0, from + beat + off, 0.5], [high, fret, from + beat + off, 0.5]]))),
   },
   {
     id: "blues-turnaround", title: "Blues turnaround in E", source: "Original, in the style of Delta blues (a standard blues move)",
@@ -109,7 +109,7 @@ const RIFFS = [
   {
     id: "em-penta-run", title: "Open E minor pentatonic run", source: "Original exercise (E minor pentatonic in open position)",
     level: "Beginner", bpm: 90, beatsPerBar: 4,
-    tip: "Two notes per string, all the way up and back. Alternate down-up picking.",
+    tip: "Two notes per string, all the way up, then part of the way back. Alternate down-up picking.",
     notes: [[6, 0, 0], [6, 3, 0.5], [5, 0, 1], [5, 2, 1.5], [4, 0, 2], [4, 2, 2.5], [3, 0, 3], [3, 2, 3.5], [2, 0, 4], [2, 3, 4.5], [1, 0, 5], [1, 3, 5.5], [1, 0, 6], [2, 3, 6.5], [2, 0, 7], [3, 2, 7.5, 0.5]],
   },
   {
@@ -121,7 +121,7 @@ const RIFFS = [
   {
     id: "gallop", title: "Metal gallop", source: "Original, in the style of 80s heavy metal (E5 - C5 - D5 power chords)",
     level: "Intermediate", bpm: 100, beatsPerBar: 4,
-    tip: "Gallop = one long, two short (da-da-dum). Rest the side of your picking hand on the strings by the bridge for a tight, chunky sound.",
+    tip: "Gallop = one long, two short (dum-da-da). Rest the side of your picking hand on the strings by the bridge for a tight, chunky sound.",
     notes: (() => {
       const out = [];
       const chords = [[[6, 0], [5, 2]], [[6, 0], [5, 2]], [[5, 3], [4, 5]], [[5, 5], [4, 7]]];

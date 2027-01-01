@@ -174,8 +174,8 @@ function emit(name, detail) {
 }
 
 const LEVEL_TITLES = [
-  "Newcomer", "Key Finder", "Chord Starter", "Song Player", "Rhythm Keeper",
-  "Two-Hander", "Sight Reader", "Performer", "Maestro", "Virtuoso",
+  "Newcomer", "Fret Finder", "Chord Starter", "Song Player", "Rhythm Keeper",
+  "String Picker", "Sight Reader", "Performer", "Maestro", "Virtuoso",
 ];
 // Level n needs 50·n·(n−1) XP: 0, 100, 300, 600, 1000, 1500, ...
 function levelForXp(xp) {

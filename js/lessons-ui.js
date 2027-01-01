@@ -669,7 +669,7 @@ function fretQuiz(host, inst, count, restore) {
       setTimeout(ask, 700);
     } else {
       missed = true;
-      msg.innerHTML = `<span class="jg-quiz-bad">That's ${noteName(midi)}${string !== target.s ? " - and check the string" : ""}.</span> Count up from the open string: E F · G · A · B C · D · E (· = a fret with a sharp/flat).`;
+      msg.innerHTML = `<span class="jg-quiz-bad">That's ${noteName(midi)}${string !== target.s ? " - and check the string" : ""}.</span> Count up from the open string: ${target.s === 1 ? "A · B C · D · E F · G · A" : "E F · G · A · B C · D · E"} (· = a fret with a sharp/flat).`;
     }
   });
   ask();

@@ -465,7 +465,7 @@ const SONGS = [
     chords: ["A", "E", "D"],
     degreeSequence: "I - V - IV",
     confidence: "confirmed",
-    oneFiveSixFourMatch: "exact",
+    oneFiveSixFourMatch: "variant",
     notes: "Classic I-V-vi-IV loop in its common teaching key of A major.",
   },
   {

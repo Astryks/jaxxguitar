@@ -20,7 +20,7 @@ It is the sibling of [Hayden Keys](https://haydenkeys.com) (piano).
   - Scale boxes in any key and position.
   - A metronome with tap tempo.
   - **Upload a song**: works out the chords on your device (Spotify's basic-pitch, vendored) and shows the shapes in time with the music.
-- **Tuner**: a per-string tuner that turns green within ±8 cents.
+- **Tuner**: a per-string tuner that turns green within ±5 cents.
 - **Daily habits**: XP, levels, 3 daily quests, stars, a streak with freezes, and a 2-minute spaced-repetition daily review.
 
 ## Run locally
