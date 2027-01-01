@@ -324,7 +324,9 @@ function renderPractice(panel) {
     const res = sec.querySelector(".jg-up-result");
     const below = panel.querySelector(".jg-below");
     const unique = [...new Set(chords.map((c) => c.chord))];
-    let useCapo = capo.capo > 0;
+    // Start on the chords that are really in the song. The capo shapes only
+    // sound right with a capo on, so they are a choice, in plain sight.
+    let useCapo = false;
     const shapeFor = (c) => (useCapo ? capo.map[c] : c);
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const matches = sameChordSongs(chords);
@@ -334,13 +336,16 @@ function renderPractice(panel) {
       <div class="jg-row jg-up-view"><span class="jg-label">Show</span>
         <button class="jg-pill jg-pill-active" data-view="chords">Easy</button>
         <button class="jg-pill" data-view="every">Entire song</button></div>
+      ${capo.capo ? `<div class="jg-up-capo"><div class="jg-row"><span class="jg-label">Capo</span>
+        <button class="jg-pill jg-pill-active" data-capo="0">No capo</button>
+        <button class="jg-pill" data-capo="1">Capo ${capo.capo} (easier)</button></div>
+        <p class="jg-note jg-up-capo-note"></p></div>` : ""}
       <div class="jg-up-every"></div>
       <audio class="jg-up-audio" preload="auto"></audio>`;
     // ...everything else below the fretboard.
     below.innerHTML = `
       <details class="jg-upload-settings">
         <summary>${icon("gear", 20)} Customise</summary>
-        ${capo.capo ? `<div class="jg-row jg-set-row"><span class="jg-label">Capo</span><button class="jg-pill ${useCapo ? "jg-pill-active" : ""}" data-capo="1">Capo ${capo.capo} (easier)</button><button class="jg-pill ${useCapo ? "" : "jg-pill-active"}" data-capo="0">No capo</button></div>` : ""}
         <div class="jg-row jg-set-row"><span class="jg-label">Sound</span>
           <button class="jg-pill jg-pill-active" data-snd="song">Song</button>
           <button class="jg-pill" data-snd="guitar">Guitar</button>
@@ -360,6 +365,21 @@ function renderPractice(panel) {
     let lastIdx = -1;
     const drawDg = () => { below.querySelector(".jg-up-dg").innerHTML = unique.map((c) => chordDiagramSvg(chordShape(shapeFor(c)), shapeFor(c) + (useCapo ? ` (${c})` : ""))).join(""); };
     drawDg();
+    const capoBox = res.querySelector(".jg-up-capo");
+    const drawCapo = () => {
+      if (!capoBox) return;
+      capoBox.querySelectorAll("[data-capo]").forEach((x) => x.classList.toggle("jg-pill-active", (x.dataset.capo === "1") === useCapo));
+      capoBox.querySelector(".jg-up-capo-note").textContent = useCapo
+        ? `Put your capo on fret ${capo.capo}, then play these shapes. They sound as ${unique.slice(0, 4).join(", ")}.`
+        : "These are the song's real chords.";
+    };
+    drawCapo();
+    capoBox?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-capo]");
+      if (!b) return;
+      useCapo = b.dataset.capo === "1";
+      drawCapo(); drawDg(); loadView();
+    });
     // Chords: the classic pop strum (D · D U · U D U) on the song's beat,
     // so each chord shows its arrows; one strum per chord if we couldn't
     // find a beat. "Entire song" is every note on its string and fret
@@ -389,6 +409,7 @@ function renderPractice(panel) {
     const loadView = () => {
       if (every) { every.destroy(); every = null; }
       playBtn.style.display = view === "every" ? "none" : "";
+      if (capoBox) capoBox.style.display = view === "every" ? "none" : ""; // it has its own capo choice
       res.querySelectorAll("[data-view]").forEach((x) => x.classList.toggle("jg-pill-active", x.dataset.view === view));
       if (view === "every") {
         audio.pause(); playBtn.textContent = "▶ Play"; inst.hw.reset();
@@ -416,7 +437,7 @@ function renderPractice(panel) {
       if (e && e.i0 !== lastIdx && t >= e.t - 0.03) {
         lastIdx = e.i0;
         if (snd !== "song" && !audio.paused) {
-          if (e.chord && e.shape) { const m = shapeMidis(e.shape); strum(e.strum === "up" ? m.slice(-4) : m, { direction: e.strum, duration: e.d + 0.3 }); }
+          if (e.chord && e.shape) { const m = shapeMidis(e.shape).map((x) => x + (useCapo ? capo.capo : 0)); strum(e.strum === "up" ? m.slice(-4) : m, { direction: e.strum, duration: e.d + 0.3 }); }
           else if (!e.chord) playNote(midiAt(e.string, e.fret), { duration: e.d + 0.2 });
         }
       }
@@ -437,7 +458,6 @@ function renderPractice(panel) {
     below.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.capo !== undefined) { useCapo = b.dataset.capo === "1"; below.querySelectorAll("[data-capo]").forEach((x) => x.classList.toggle("jg-pill-active", x === b)); drawDg(); loadView(); }
       if (b.dataset.snd) { snd = b.dataset.snd; below.querySelectorAll("[data-snd]").forEach((x) => x.classList.toggle("jg-pill-active", x === b)); setVolume(); }
       if (b.dataset.song) openSongByTitle(b.dataset.song);
       if (b.classList.contains("jg-up-guess")) {
